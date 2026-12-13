@@ -16,6 +16,13 @@ catalog alone, with a page citation for every value.
 | [`Demo Pack/agent_answers.md`](Demo%20Pack/agent_answers.md) · [PDF](Demo%20Pack/agent_answers.pdf) · [HTML](Demo%20Pack/agent_answers.html) | The agent's real answers to all 8 queries (plus a warm-up), reviewed against the catalog. |
 | [`Demo Pack/demo_pack.md`](Demo%20Pack/demo_pack.md) · [PDF](Demo%20Pack/demo_pack.pdf) · [HTML](Demo%20Pack/demo_pack.html) | Pre-call brief for the Sales rep. |
 
+### Videos
+
+| Video | Link |
+|---|---|
+| Loom 1: walking through my solution (approach, what didn't work, what I'd automate) | [Watch on Google Drive](https://drive.google.com/file/d/1TMq52__gQa90GWBnSmnEuZcWDP_LFs1G/view?usp=sharing) |
+| Loom 2: the simulated demo call for NVIDIA Marketplace | [Watch on Google Drive](https://drive.google.com/file/d/1IhDIzICjjmde-_8mo1113tAlTAkfcCuB/view?usp=sharing) |
+
 ### Where each requirement of the brief is met
 
 | The brief asks for | Where |
