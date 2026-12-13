@@ -66,7 +66,7 @@ footer{max-width:980px;margin:0 auto 40px;padding:0 32px;color:#64748b;font-size
 <header><div class="wrap">
   <span class="kick">NVIDIA Marketplace × Rapidflare · Real agent answers, reviewed against the catalog</span>
   <h1>Agent answers: recorded test run</h1>
-  <p>The agent (set up per <a href="https://github.com/22ARYANrai/rapidflare-nvidia-marketplace-demo/blob/main/agent/system_prompt.md"><code>agent/system_prompt.md</code></a>, with <code>catalog.xlsx</code> as its only knowledge) was asked each question below. Answers are copied verbatim. Only the agent's tool-status lines (&quot;Pulled the 20 products…&quot;, &quot;Re-reading the catalog files…&quot;) were removed. Each answer was checked against <code>catalog.xlsx</code> and the answer key in <a href="demo_queries.html"><code>demo_queries.md</code></a>. Q0, Q2 and Q4 are from run 2, after a prompt fix (see below). The others are from run 1.</p>
+  <p>The agent (set up per <a href="https://github.com/22ARYANrai/rapidflare-nvidia-marketplace-demo/blob/main/agent/system_prompt.md"><code>agent/system_prompt.md</code></a>, with <code>catalog.xlsx</code> as its only knowledge) was asked each question below. Answers are copied verbatim. Only the agent's tool-status lines (&quot;Pulled the 20 products…&quot;, &quot;Re-reading the catalog files…&quot;) were removed. Each answer was checked against <code>catalog.xlsx</code> and the answer key in <a href="demo_queries.html"><code>demo_queries.md</code></a>. Q0, Q2 and Q4 are from run 2, after a prompt fix (see below). The others are from run 1. Three further dry runs before recording (runs 3 to 5) are summarised below.</p>
   <nav><a class="" href="demo_pack.html">Demo Pack</a><a class="" href="demo_queries.html">Demo queries</a><a class="on" href="agent_answers.html">Agent answers</a><a href="https://github.com/22ARYANrai/rapidflare-nvidia-marketplace-demo">GitHub repo ↗</a></nav>
 </div></header>
 <main><h2>Review summary</h2>
@@ -171,6 +171,44 @@ differ, compare on a shared metric such as FP32.</li>
 <p>Run 2 used a <strong>fresh chat</strong> with the updated prompt. Q0, Q2 and Q4 are all correct, and every value and page in Q4 was
 checked against <code>specs_long</code>. Lesson for scaling: every prompt fix needs a regression run of the full query set,
 which is why the README proposes turning these queries into an automated eval.</p>
+<h3>Dry runs before recording: runs 3 to 5</h3>
+<p>Before recording the demo, I ran the 5 demo queries again in a Claude Project, each time in a fresh chat, and checked
+every answer against the catalog. Each run surfaced a slip the earlier runs hadn't:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Run</th>
+<th>What went wrong</th>
+<th>Prompt fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3</td>
+<td><strong>Q2:</strong> the garbled power sentence came back (&quot;40 W … is above the Orin's 60 W upper limit&quot;), so run 2's fix hadn't covered it. It also said the pin-compatibility note was in the Thor's datasheet; it's in the IGX T5000's. <strong>Q3:</strong> said &quot;14&quot; in one line and &quot;15&quot; in another.</td>
+<td><strong>Rule 7:</strong> compare two power ranges minimum to minimum and maximum to maximum, say whether they overlap, and check every &quot;above/below&quot; against the numbers. <strong>Rule 3:</strong> use the same count everywhere; attribute each fact to the datasheet it is actually in.</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>Q4:</strong> read the Aetina's 70 TOPS (base) and 117 TOPS (Super mode) as a conflict and asked the user to &quot;confirm which is correct&quot;; both are rows of the same spec table. It also left out the FP32 comparison. <strong>Q3:</strong> cited the input voltage as description text; it's a table row.</td>
+<td><strong>Rule 5:</strong> base and Super-mode figures are two modes, not a conflict. <strong>Rule 12:</strong> always include FP32 for every option and compare on it. <strong>Rule 2:</strong> when a value is in both the table and the description, cite the table.</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>Q2 to Q5 all correct</strong>, including both Q4 fixes (70 base / 117 Super, FP32 1.56 vs 0.845). <strong>Q1:</strong> on the first question of the chat, the platform hadn't loaded the knowledge files yet. The agent said it couldn't read them and refused to give a number rather than guess. From Q2 on, it read them normally.</td>
+<td>None needed: not a prompt problem. Before a live call, wait for uploaded files to finish processing, and restart in a fresh chat if the first answer can't read them.</td>
+</tr>
+</tbody>
+</table></div>
+<p class="lbl">What this adds to the lesson above:</p>
+<ul>
+<li><strong>A single fix is rarely complete.</strong> The power-sentence slip survived run 2 because that fix only asked the agent to
+check its data, not how to compare ranges. It took a concrete rule with an example.</li>
+<li><strong>The agent's mistakes were in reasoning and wording, not in the catalog's values.</strong> Every number it quoted in
+runs 3 to 5 matched the catalog.</li>
+<li><strong>A prompt-only agent depends on the platform loading its files.</strong> The Q1 failure was safe (it refused rather than
+invent), but a production agent should read the catalog through a tool or API, not uploaded files.</li>
+</ul>
 <hr />
 <h2>Q0. &quot;How many products are in the catalog, and which ones are EOL?&quot;</h2>
 <p><strong>Answer:</strong> The catalog has 20 products, and 3 are marked EOL: NRU-120S, Jetson TX2 and reComputer Industrial J2012.</p>

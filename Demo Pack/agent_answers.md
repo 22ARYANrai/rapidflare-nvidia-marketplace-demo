@@ -4,7 +4,7 @@ The agent (set up per [`agent/system_prompt.md`](../agent/system_prompt.md), wit
 knowledge) was asked each question below. Answers are copied verbatim. Only the agent's tool-status lines ("Pulled
 the 20 products…", "Re-reading the catalog files…") were removed. Each answer was checked against `catalog.xlsx` and
 the answer key in [`demo_queries.md`](demo_queries.md). Q0, Q2 and Q4 are from run 2, after a prompt fix (see below).
-The others are from run 1.
+The others are from run 1. Three further dry runs before recording (runs 3 to 5) are summarised below.
 
 ## Review summary
 
@@ -40,6 +40,25 @@ and page. I added three lines to [`agent/system_prompt.md`](../agent/system_prom
 Run 2 used a **fresh chat** with the updated prompt. Q0, Q2 and Q4 are all correct, and every value and page in Q4 was
 checked against `specs_long`. Lesson for scaling: every prompt fix needs a regression run of the full query set,
 which is why the README proposes turning these queries into an automated eval.
+
+### Dry runs before recording: runs 3 to 5
+
+Before recording the demo, I ran the 5 demo queries again in a Claude Project, each time in a fresh chat, and checked
+every answer against the catalog. Each run surfaced a slip the earlier runs hadn't:
+
+| Run | What went wrong | Prompt fix |
+|---|---|---|
+| 3 | **Q2:** the garbled power sentence came back ("40 W … is above the Orin's 60 W upper limit"), so run 2's fix hadn't covered it. It also said the pin-compatibility note was in the Thor's datasheet; it's in the IGX T5000's. **Q3:** said "14" in one line and "15" in another. | **Rule 7:** compare two power ranges minimum to minimum and maximum to maximum, say whether they overlap, and check every "above/below" against the numbers. **Rule 3:** use the same count everywhere; attribute each fact to the datasheet it is actually in. |
+| 4 | **Q4:** read the Aetina's 70 TOPS (base) and 117 TOPS (Super mode) as a conflict and asked the user to "confirm which is correct"; both are rows of the same spec table. It also left out the FP32 comparison. **Q3:** cited the input voltage as description text; it's a table row. | **Rule 5:** base and Super-mode figures are two modes, not a conflict. **Rule 12:** always include FP32 for every option and compare on it. **Rule 2:** when a value is in both the table and the description, cite the table. |
+| 5 | **Q2 to Q5 all correct**, including both Q4 fixes (70 base / 117 Super, FP32 1.56 vs 0.845). **Q1:** on the first question of the chat, the platform hadn't loaded the knowledge files yet. The agent said it couldn't read them and refused to give a number rather than guess. From Q2 on, it read them normally. | None needed: not a prompt problem. Before a live call, wait for uploaded files to finish processing, and restart in a fresh chat if the first answer can't read them. |
+
+What this adds to the lesson above:
+- **A single fix is rarely complete.** The power-sentence slip survived run 2 because that fix only asked the agent to
+  check its data, not how to compare ranges. It took a concrete rule with an example.
+- **The agent's mistakes were in reasoning and wording, not in the catalog's values.** Every number it quoted in
+  runs 3 to 5 matched the catalog.
+- **A prompt-only agent depends on the platform loading its files.** The Q1 failure was safe (it refused rather than
+  invent), but a production agent should read the catalog through a tool or API, not uploaded files.
 
 ---
 
