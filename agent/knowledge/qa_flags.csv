@@ -1,0 +1,77 @@
+﻿product_id,severity,check,detail,source_file
+aetina_aib_mn33_s1,INFO,description quotes Super mode,"description '117 TOPS' = Super-mode value, not base",Aetina_AIB_MN33_S1_datasheet.pdf
+nvidia_igx_t5000,INFO,value from description,max_ethernet_gbps = 25 (table has no row),NVIDIA_IGX_T5000_datasheet.pdf
+nvidia_igx_t5000,INFO,multiple P/N in description,first P/N taken as the product's own; others refer to related SKUs,NVIDIA_IGX_T5000_datasheet.pdf
+nvidia_jetson_agx_orin_32gb,INFO,basis wording differs,"table 'INT8 TOPS (sparse, Base)' vs description '200 INT8 TOPS (sparse)'",NVIDIA_Jetson_AGX_Orin_32GB_datasheet.pdf
+nvidia_jetson_agx_thor_t5000,INFO,value from description,max_ethernet_gbps = 25 (table has no row),NVIDIA_Jetson_AGX_Thor_T5000_datasheet.pdf
+nvidia_jetson_agx_thor_t5000,INFO,value from description,pcie_max_gen = 5 (table has no row),NVIDIA_Jetson_AGX_Thor_T5000_datasheet.pdf
+nvidia_jetson_orin_nano_8gb,INFO,description quotes Super mode,"description '67 INT8 TOPS (Super mode)' = Super-mode value, not base",NVIDIA_Jetson_Orin_Nano_8GB_datasheet.pdf
+nvidia_jetson_orin_nano_8gb,INFO,description quotes Super mode,"description power (7, 25) = Super-mode value, not base",NVIDIA_Jetson_Orin_Nano_8GB_datasheet.pdf
+nvidia_jetson_orin_nano_8gb,INFO,description quotes Super mode,"description bandwidth GB/s 102 = Super-mode value, not base",NVIDIA_Jetson_Orin_Nano_8GB_datasheet.pdf
+nvidia_jetson_orin_nano_super_developer_kit,INFO,description quotes Super mode,"description '67 TOPS' = Super-mode value, not base",NVIDIA_Jetson_Orin_Nano_Super_Developer_Kit_datasheet.pdf
+nvidia_jetson_orin_nx_16gb,INFO,description quotes Super mode,"description '157 INT8 TOPS (Super mode)' = Super-mode value, not base",NVIDIA_Jetson_Orin_NX_16GB_datasheet.pdf
+nvidia_jetson_orin_nx_16gb,INFO,description quotes Super mode,"description power (10, 40) = Super-mode value, not base",NVIDIA_Jetson_Orin_NX_16GB_datasheet.pdf
+aetina_aib_mn33_s1,INFO,module not in catalog,'Jetson Orin NX 8GB' has no datasheet in this set,Aetina_AIB_MN33_S1_datasheet.pdf
+neousys_nru_120s,WARN,system vs module mismatch,ai_tops: system 22 vs module nvidia_jetson_agx_xavier_32gb 32 (system basis: INT8 TOPS (dense); module basis: INT8 TOPS); both as stated,Neousys_NRU_120S_datasheet.pdf
+aetina_aib_mn33_s1,WARN,TOPS basis unstated,70 TOPS with no INT8/sparse/dense basis; not comparable,Aetina_AIB_MN33_S1_datasheet.pdf
+aetina_aib_mn33_s1,INFO,device type from description,'carrier board + Jetson Orin NX 8GB (Super Mode) platform',Aetina_AIB_MN33_S1_datasheet.pdf
+ai_blox_blox_mx1010_1,WARN,no TOPS figure,only FP32 0.236 TFLOPS,AI_Blox_Blox_MX1010_1_datasheet.pdf
+ai_blox_blox_mx1010_1,INFO,lifecycle not stated,blank; not assumed Active,AI_Blox_Blox_MX1010_1_datasheet.pdf
+ai_blox_blox_mx1010_1,WARN,missing key spec,memory_gb,AI_Blox_Blox_MX1010_1_datasheet.pdf
+ai_blox_blox_mx1010_1,INFO,device type from description,'edge AI system',AI_Blox_Blox_MX1010_1_datasheet.pdf
+ai_blox_blox_mx1010_1,INFO,module variant not stated,"family 'Jetson Nano', exact module not stated",AI_Blox_Blox_MX1010_1_datasheet.pdf
+neousys_nru_120s,WARN,EOL product,Lifecycle Status = EOL; do not recommend for new designs,Neousys_NRU_120S_datasheet.pdf
+neousys_nru_120s,WARN,device type not stated,no Device Type row and no type wording in description,Neousys_NRU_120S_datasheet.pdf
+nvidia_igx_orin_700,WARN,TOPS basis unstated,1705 TOPS with no INT8/sparse/dense basis; not comparable,NVIDIA_IGX_Orin_700_datasheet.pdf
+nvidia_igx_orin_700,WARN,TOPS may include dGPU,"1705 TOPS; description mentions dGPU, table does not say if included",NVIDIA_IGX_Orin_700_datasheet.pdf
+nvidia_igx_orin_700,INFO,lifecycle not stated,blank; not assumed Active,NVIDIA_IGX_Orin_700_datasheet.pdf
+nvidia_igx_orin_700,WARN,missing key spec,op_temp_min_c/op_temp_max_c (device operating temperature),NVIDIA_IGX_Orin_700_datasheet.pdf
+nvidia_igx_orin_700,INFO,manufacturer from PDF metadata,'NVIDIA',NVIDIA_IGX_Orin_700_datasheet.pdf
+nvidia_igx_t5000,INFO,FP4 only,"2070 FP4 TFLOPS, no TOPS figure; not comparable with INT8 TOPS",NVIDIA_IGX_T5000_datasheet.pdf
+nvidia_igx_t5000,INFO,lifecycle not stated,blank; not assumed Active,NVIDIA_IGX_T5000_datasheet.pdf
+nvidia_igx_t5000,INFO,manufacturer from PDF metadata,'NVIDIA',NVIDIA_IGX_T5000_datasheet.pdf
+nvidia_igx_thor_developer_kit_mini,INFO,FP4 only,"2070 FP4 TFLOPS, no TOPS figure; not comparable with INT8 TOPS",NVIDIA_IGX_Thor_Developer_Kit_Mini_datasheet.pdf
+nvidia_igx_thor_developer_kit_mini,INFO,lifecycle not stated,blank; not assumed Active,NVIDIA_IGX_Thor_Developer_Kit_Mini_datasheet.pdf
+nvidia_igx_thor_developer_kit_mini,WARN,missing key spec,op_temp_min_c/op_temp_max_c (device operating temperature),NVIDIA_IGX_Thor_Developer_Kit_Mini_datasheet.pdf
+nvidia_igx_thor_developer_kit_mini,INFO,manufacturer from PDF metadata,'NVIDIA',NVIDIA_IGX_Thor_Developer_Kit_Mini_datasheet.pdf
+nvidia_igx_thor_developer_kit_mini,INFO,form factor describes module,"'699-pin B2B (100x87mm)' is the module, not the kit",NVIDIA_IGX_Thor_Developer_Kit_Mini_datasheet.pdf
+nvidia_jetson_agx_orin_32gb,INFO,lifecycle not stated,blank; not assumed Active,NVIDIA_Jetson_AGX_Orin_32GB_datasheet.pdf
+nvidia_jetson_agx_orin_32gb,INFO,manufacturer from PDF metadata,'NVIDIA',NVIDIA_Jetson_AGX_Orin_32GB_datasheet.pdf
+nvidia_jetson_agx_orin_64gb,INFO,lifecycle not stated,blank; not assumed Active,NVIDIA_Jetson_AGX_Orin_64GB_datasheet.pdf
+nvidia_jetson_agx_orin_64gb,INFO,manufacturer from PDF metadata,'NVIDIA',NVIDIA_Jetson_AGX_Orin_64GB_datasheet.pdf
+nvidia_jetson_agx_orin_industrial,INFO,lifecycle not stated,blank; not assumed Active,NVIDIA_Jetson_AGX_Orin_Industrial_datasheet.pdf
+nvidia_jetson_agx_orin_industrial,INFO,manufacturer from PDF metadata,'NVIDIA',NVIDIA_Jetson_AGX_Orin_Industrial_datasheet.pdf
+nvidia_jetson_agx_thor_t5000,WARN,TOPS basis unstated,1035 TOPS with no INT8/sparse/dense basis; not comparable,NVIDIA_Jetson_AGX_Thor_T5000_datasheet.pdf
+nvidia_jetson_agx_thor_t5000,INFO,two AI metrics,1035 TOPS (basis unstated) and 2070 FP4 TFLOPS,NVIDIA_Jetson_AGX_Thor_T5000_datasheet.pdf
+nvidia_jetson_agx_thor_t5000,INFO,lifecycle not stated,blank; not assumed Active,NVIDIA_Jetson_AGX_Thor_T5000_datasheet.pdf
+nvidia_jetson_agx_thor_t5000,INFO,manufacturer from PDF metadata,'NVIDIA',NVIDIA_Jetson_AGX_Thor_T5000_datasheet.pdf
+nvidia_jetson_agx_xavier_32gb,INFO,lifecycle not stated,blank; not assumed Active,NVIDIA_Jetson_AGX_Xavier_32GB_datasheet.pdf
+nvidia_jetson_agx_xavier_32gb,INFO,manufacturer from PDF metadata,'NVIDIA',NVIDIA_Jetson_AGX_Xavier_32GB_datasheet.pdf
+nvidia_jetson_nano,WARN,no TOPS figure,only 472 GFLOPS FP16,NVIDIA_Jetson_Nano_datasheet.pdf
+nvidia_jetson_nano,INFO,lifecycle not stated,blank; not assumed Active,NVIDIA_Jetson_Nano_datasheet.pdf
+nvidia_jetson_nano,INFO,manufacturer from PDF metadata,'NVIDIA',NVIDIA_Jetson_Nano_datasheet.pdf
+nvidia_jetson_orin_nano_8gb,WARN,TOPS basis unstated,40 TOPS with no INT8/sparse/dense basis; not comparable,NVIDIA_Jetson_Orin_Nano_8GB_datasheet.pdf
+nvidia_jetson_orin_nano_8gb,INFO,lifecycle not stated,blank; not assumed Active,NVIDIA_Jetson_Orin_Nano_8GB_datasheet.pdf
+nvidia_jetson_orin_nano_8gb,INFO,manufacturer from PDF metadata,'NVIDIA',NVIDIA_Jetson_Orin_Nano_8GB_datasheet.pdf
+nvidia_jetson_orin_nano_super_developer_kit,WARN,TOPS basis unstated,40 TOPS with no INT8/sparse/dense basis; not comparable,NVIDIA_Jetson_Orin_Nano_Super_Developer_Kit_datasheet.pdf
+nvidia_jetson_orin_nano_super_developer_kit,INFO,lifecycle not stated,blank; not assumed Active,NVIDIA_Jetson_Orin_Nano_Super_Developer_Kit_datasheet.pdf
+nvidia_jetson_orin_nano_super_developer_kit,INFO,manufacturer from PDF metadata,'NVIDIA',NVIDIA_Jetson_Orin_Nano_Super_Developer_Kit_datasheet.pdf
+nvidia_jetson_orin_nano_super_developer_kit,INFO,form factor describes module,"'260-pin SO-DIMM (69.6x45mm)' is the module, not the kit",NVIDIA_Jetson_Orin_Nano_Super_Developer_Kit_datasheet.pdf
+nvidia_jetson_orin_nx_16gb,WARN,TOPS basis unstated,100 TOPS with no INT8/sparse/dense basis; not comparable,NVIDIA_Jetson_Orin_NX_16GB_datasheet.pdf
+nvidia_jetson_orin_nx_16gb,INFO,lifecycle not stated,blank; not assumed Active,NVIDIA_Jetson_Orin_NX_16GB_datasheet.pdf
+nvidia_jetson_orin_nx_16gb,INFO,manufacturer from PDF metadata,'NVIDIA',NVIDIA_Jetson_Orin_NX_16GB_datasheet.pdf
+nvidia_jetson_t4000,WARN,TOPS basis unstated,600 TOPS with no INT8/sparse/dense basis; not comparable,NVIDIA_Jetson_T4000_datasheet.pdf
+nvidia_jetson_t4000,INFO,two AI metrics,600 TOPS (basis unstated) and 1200 FP4 TFLOPS,NVIDIA_Jetson_T4000_datasheet.pdf
+nvidia_jetson_t4000,INFO,lifecycle not stated,blank; not assumed Active,NVIDIA_Jetson_T4000_datasheet.pdf
+nvidia_jetson_t4000,INFO,manufacturer from PDF metadata,'NVIDIA',NVIDIA_Jetson_T4000_datasheet.pdf
+nvidia_jetson_tx2,WARN,no TOPS figure,only 1.33 TFLOPS FP16,NVIDIA_Jetson_TX2_datasheet.pdf
+nvidia_jetson_tx2,WARN,EOL product,Lifecycle Status = EOL; do not recommend for new designs,NVIDIA_Jetson_TX2_datasheet.pdf
+nvidia_jetson_tx2,INFO,manufacturer from PDF metadata,'NVIDIA',NVIDIA_Jetson_TX2_datasheet.pdf
+nvidia_jetson_xavier_nx_16gb,INFO,lifecycle not stated,blank; not assumed Active,NVIDIA_Jetson_Xavier_NX_16GB_datasheet.pdf
+nvidia_jetson_xavier_nx_16gb,INFO,manufacturer from PDF metadata,'NVIDIA',NVIDIA_Jetson_Xavier_NX_16GB_datasheet.pdf
+seeed_studio_recomputer_industrial_j2012,WARN,TOPS basis unstated,21 TOPS with no INT8/sparse/dense basis; not comparable,Seeed_Studio_reComputer_Industrial_J2012_datasheet.pdf
+seeed_studio_recomputer_industrial_j2012,WARN,EOL product,Lifecycle Status = EOL; do not recommend for new designs,Seeed_Studio_reComputer_Industrial_J2012_datasheet.pdf
+seeed_studio_recomputer_industrial_j2012,INFO,device type from description,'edge AI computer',Seeed_Studio_reComputer_Industrial_J2012_datasheet.pdf
+vecow_eac_2100,WARN,TOPS basis unstated,21 TOPS with no INT8/sparse/dense basis; not comparable,Vecow_EAC_2100_datasheet.pdf
+vecow_eac_2100,INFO,device type from description,'edge AI system',Vecow_EAC_2100_datasheet.pdf
+vecow_eac_2100,INFO,module variant not stated,"family 'Jetson Xavier NX', exact module not stated",Vecow_EAC_2100_datasheet.pdf
