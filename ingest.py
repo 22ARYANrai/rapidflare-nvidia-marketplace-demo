@@ -14,6 +14,7 @@ from pathlib import Path
 
 import pandas as pd
 import pdfplumber
+from openpyxl.comments import Comment
 from openpyxl.styles import Font, PatternFill
 from openpyxl.utils import get_column_letter
 
@@ -567,8 +568,68 @@ def data_dictionary(prod):
     return pd.DataFrame(rows)
 
 
+FILL = {"description": "FFF4CC", "pdf_metadata": "DDEBF7", "derived": "EDEDED"}  # table = no fill
+NOT_SOURCED = {"product_id", "product_name", "source_file", "pages", "description", "description_filled"}
+SAME_SOURCE = {"dimensions_raw": "dim1_mm", "fp16_tflops": "fp16_perf", "jetpack": "sdk_support"}
+
+READ_ME = [
+    ("NVIDIA Marketplace product catalog", "Built from 20 datasheet PDFs by ingest.py. No LLM or AI calls."),
+    ("", ""),
+    ("Sheet", "What it is for"),
+    ("products", "One row per product, typed columns. Use it to filter and compare."),
+    ("specs_long", "One row per extracted value: raw text, parsed number, unit, source_file, page."),
+    ("data_dictionary", "Meaning and unit of each products column, and how many products have it."),
+    ("qa_flags", "Caveats the pipeline found: unstated TOPS basis, EOL, conflicts between datasheets..."),
+    ("", ""),
+    ("How to read products", ""),
+    ("Hover a cell", "The note shows the datasheet file, page and original text for that value."),
+    ("No colour", "Value from the datasheet's spec table."),
+    ("Yellow", "Value from the datasheet's description paragraph (used only when the table has none)."),
+    ("Blue", "Value from the PDF's document properties (manufacturer only); no page number."),
+    ("Grey", "Derived by a rule from other values (e.g. compute_module_product_id links a system to its module); see the *_source columns."),
+    ("Blank", "Not stated in the datasheet. Never 0, No or Active."),
+    ("", ""),
+    ("Comparing AI performance", "Compare ai_tops only between rows with the same ai_tops_basis."),
+    ("Temperatures", "op_temp_* is the ambient range; module_ttp_max_c and module_tj_max_c are module limits."),
+]
+
+
+def annotate_products(ws, prod, long):
+    """Source note on every filled products cell, coloured by where the value came from."""
+    src = defaultdict(list)
+    for r in long.dropna(subset=["catalog_column"]).itertuples():
+        for col in str(r.catalog_column).split(","):
+            src[(r.product_id, col.strip())].append(r)
+    for r in long[long.attribute == "AI performance claim (description)"].itertuples():
+        for col in ("ai_tops_basis", "ai_tops_super_basis", "fp4_basis"):  # basis parsed from the claim text
+            src.setdefault((r.product_id, col), [r])
+    for i, row in enumerate(prod.itertuples(index=False), 2):
+        for j, col in enumerate(prod.columns, 1):
+            if col in NOT_SOURCED or col.endswith("_source") or pd.isna(getattr(row, col)):
+                continue
+            rows = src.get((row.product_id, SAME_SOURCE.get(col, col)))
+            if rows:
+                kind = "description" if all(r.source_kind == "description" for r in rows) else rows[0].source_kind
+                text = "\n".join(f'{r.source_file}, {"p. " + str(int(r.page)) if pd.notna(r.page) else "PDF metadata"}'
+                                 f'\n"{r.raw_value}" ({r.source_kind})' for r in rows[:3])
+            else:
+                kind, text = "derived", "Derived by a rule from other values in this row (see the *_source columns)."
+            cell = ws.cell(i, j)
+            if kind in FILL:
+                cell.fill = PatternFill("solid", fgColor=FILL[kind])
+            cell.comment = Comment(text, "ingest.py", width=320, height=60 + 40 * min(len(rows or []), 3))
+
+
 def write(path, sheets):
     with pd.ExcelWriter(path, engine="openpyxl") as xw:
+        pd.DataFrame(READ_ME).to_excel(xw, sheet_name="read_me", index=False, header=False)
+        rm = xw.sheets["read_me"]
+        rm["A1"].font = Font(bold=True, size=14)
+        for r in (3, 9):
+            rm.cell(r, 1).font = rm.cell(r, 2).font = Font(bold=True)
+        for r, kind in ((12, "description"), (13, "pdf_metadata"), (14, "derived")):
+            rm.cell(r, 1).fill = PatternFill("solid", fgColor=FILL[kind])
+        rm.column_dimensions["A"].width, rm.column_dimensions["B"].width = 28, 100
         for name, df in sheets.items():
             df.to_excel(xw, sheet_name=name, index=False)
             ws = xw.sheets[name]
@@ -580,6 +641,7 @@ def write(path, sheets):
             for i, col in enumerate(df.columns, 1):
                 width = max([len(str(col))] + [len(str(v)) for v in df[col].head(200)])
                 ws.column_dimensions[get_column_letter(i)].width = min(max(width + 2, 8), 60)
+        annotate_products(xw.sheets["products"], sheets["products"], sheets["specs_long"])
 
 
 def main():

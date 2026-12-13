@@ -25,7 +25,8 @@ products well enough to know which numbers are not comparable.**
 
   | Sheet | What it gives the agent |
   |---|---|
-  | `products` | 20 rows, one per product, with typed columns for filtering (memory, power, TOPS + basis, temperature, I/O, lifecycle…) |
+  | `read_me` | A one-page guide to the workbook. It opens first. |
+  | `products` | 20 rows, one per product, with typed columns for filtering (memory, power, TOPS + basis, temperature, I/O, lifecycle…). **Hover any cell** to see its datasheet file, page and original text. |
   | `specs_long` | 533 values, each with **datasheet file and page number**. This is where citations come from. |
   | `data_dictionary` | What each column means, and its units |
   | `qa_flags` | 76 automatic caveats (e.g. "TOPS basis not stated", "EOL", "system vs module values differ") |

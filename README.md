@@ -9,17 +9,38 @@ catalog alone, with a page citation for every value.
 | File | What it is |
 |---|---|
 | [`ingest.py`](ingest.py) | The pipeline: PDFs → `catalog.xlsx`. Deterministic; **no LLM or AI calls**. One file. |
-| [`catalog.xlsx`](catalog.xlsx) | Generated catalog: 20 products, 533 sourced values, 76 QA flags. |
+| [`catalog.xlsx`](catalog.xlsx) | Generated catalog: 20 products, 533 sourced values, 76 QA flags. Opens on a `read_me` sheet; hover any `products` cell for its source. |
+| [`test_catalog.py`](test_catalog.py) | 8 golden checks on values hand-checked against the PDFs, plus "every value has a source". Runs without the PDFs. |
 | [`agent/system_prompt.md`](agent/system_prompt.md) | System prompt + setup for a Claude Project / custom GPT. |
 | [`Demo Pack/demo_queries.md`](Demo%20Pack/demo_queries.md) · [PDF](Demo%20Pack/demo_queries.pdf) · [HTML](Demo%20Pack/demo_queries.html) | 8 user-voice queries, 5 picked, with answer key and citations. |
 | [`Demo Pack/agent_answers.md`](Demo%20Pack/agent_answers.md) · [PDF](Demo%20Pack/agent_answers.pdf) · [HTML](Demo%20Pack/agent_answers.html) | The agent's real answers to all 8 queries (plus a warm-up), reviewed against the catalog. |
 | [`Demo Pack/demo_pack.md`](Demo%20Pack/demo_pack.md) · [PDF](Demo%20Pack/demo_pack.pdf) · [HTML](Demo%20Pack/demo_pack.html) | Pre-call brief for the Sales rep. |
+
+### Where each requirement of the brief is met
+
+| The brief asks for | Where |
+|---|---|
+| Understand the datasheets; explain what information matters and why | [What information I picked, and why](#what-information-i-picked-and-why) |
+| Python pipeline: PDFs in, one Excel catalog out, in a single run | [`ingest.py`](ingest.py) · [How to run](#how-to-run) |
+| No LLM between the PDFs and the Excel file | [`ingest.py`](ingest.py) imports only pdfplumber, pandas, openpyxl and the standard library |
+| The source (datasheet + page) of every value | `specs_long` sheet (file + page per row) and a hover note on every `products` cell; enforced by [`test_catalog.py`](test_catalog.py) |
+| Catalog format, and why | [Catalog format, and why](#catalog-format-and-why) |
+| README: how to run · end-to-end diagram | [How to run](#how-to-run) · [End-to-end workflow](#end-to-end-workflow) |
+| README: where extraction fell short | [Where the extraction falls short](#where-the-extraction-falls-short) |
+| README: what breaks with another layout · where an LLM would help | [Different layouts](#what-would-break-if-datasheets-came-in-a-different-layout) · [Where an LLM would help](#where-an-llm-would-have-helped-and-why-it-isnt-in-the-pipeline) |
+| README: what I noticed reviewing my catalog, and what I'd change | [What I noticed](#what-i-noticed-reviewing-my-own-catalog-and-what-i-changed) |
+| An agent on any platform, prompted to behave like Rapidflare's agent | [`agent/system_prompt.md`](agent/system_prompt.md) (Claude Project / custom GPT, catalog as its only knowledge) |
+| 5 demo queries of different types, with the answer to each | [Agent answers](Demo%20Pack/agent_answers.md): lookup, compare, filter, recommend, not in the catalog, plus 3 backups |
+| Demo Pack: catalog link, use cases, queries + answers, questions and assumptions | [Demo Pack](Demo%20Pack/demo_pack.md) ([PDF](Demo%20Pack/demo_pack.pdf)) |
+| A realistic plan for what to automate for many companies | [Scaling to thousands of datasheets](#scaling-to-thousands-of-datasheets-what-to-automate) |
+| Excel catalog in the repo, PDFs not | [`catalog.xlsx`](catalog.xlsx) · [`.gitignore`](.gitignore) |
 
 ## How to run
 
 ```bash
 pip install -r requirements.txt          # pdfplumber, pandas, openpyxl; Python 3.10+
 python ingest.py --input ../datasheets --output catalog.xlsx
+python test_catalog.py                   # golden checks on the catalog (no PDFs needed)
 ```
 
 The run takes about 4 s for 20 PDFs. It runs a unit-parser self-check first (assert-based, inside `ingest.py`),
@@ -51,6 +72,7 @@ the prompt, upload `catalog.xlsx`, then test it against [`Demo Pack/demo_queries
 
 | Sheet | Rows | Purpose |
 |---|---|---|
+| `read_me` | | How to read the workbook: what each sheet is for, what the cell colours mean, what blank means. Opens first. |
 | `products` | 20 × 97 | One row per product, wide and typed (`memory_gb`, `power_min_w`/`power_max_w`, `ai_tops` + `ai_tops_basis`, `op_temp_min_c` …). For **filtering and comparing**. |
 | `specs_long` | 533 | One row per extracted value: `raw_value`, parsed `value_min`/`value_max`, `unit`, `catalog_column`, `source_file`, `page`, `source_kind` (table / description / pdf_metadata). **Lossless, and gives provenance for every value.** |
 | `data_dictionary` | 97 | Meaning and unit of each column, plus *computed* coverage (how many products, of which type, have a value). |
@@ -58,8 +80,11 @@ the prompt, upload `catalog.xlsx`, then test it against [`Demo Pack/demo_queries
 
 Why this design:
 - **Two shapes, because the questions have two shapes.** "≥ 64 GB and ≥ 200 TOPS" needs typed columns. "Where
-  does it say that?" needs a value-level row with a page number. Putting provenance in every wide cell would double
-  the sheet. The long sheet carries it once.
+  does it say that?" needs a value-level row with a page number. Extra provenance columns would double the wide
+  sheet, so the long sheet carries it, and every filled `products` cell also has a **hover note** with the file,
+  page and original text.
+- **The colour of a `products` cell says where its value came from.** No colour = spec table, yellow = description
+  paragraph, blue = PDF metadata, grey = derived by a rule. A reviewer can spot the less certain values at a glance.
 - **Blank means "not stated".** It is never 0, "No" or "Active". A 0 appears only where the datasheet prints 0
   (Tensor Cores on Nano and TX2). This one rule prevents most hallucinated answers downstream.
 - **Values that look comparable but aren't get separate columns.**
