@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Demo queries: NVIDIA Marketplace product assistant · NVIDIA Marketplace × Rapidflare</title>
+<style>
+:root{--accent:#0d9488;--ink:#0f172a;--muted:#475569;--line:#e2e8f0;--soft:#f8fafc}
+*{box-sizing:border-box}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;background:#f1f5f9;color:var(--ink);font:15px/1.6 "Segoe UI",-apple-system,Helvetica,Arial,sans-serif}
+header{background:linear-gradient(120deg,#0f172a 0%,#1e1b4b 55%,var(--accent) 140%);color:#fff;padding:36px 0 30px}
+.wrap{max-width:980px;margin:0 auto;padding:0 32px}
+.kick{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;
+  background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);padding:4px 12px;border-radius:999px}
+header h1{font-size:34px;line-height:1.2;margin:14px 0 6px;font-weight:800}
+header p{margin:0;color:#cbd5e1;font-size:15px}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+nav a{color:#e2e8f0;text-decoration:none;font-size:13px;font-weight:600;padding:6px 14px;border-radius:999px;
+  border:1px solid rgba(255,255,255,.25)}
+nav a.on{background:#fff;color:var(--ink);border-color:#fff}
+nav a:hover{background:rgba(255,255,255,.15)}
+main{max-width:980px;margin:-14px auto 40px;background:#fff;border-radius:18px;padding:34px 40px 40px;
+  box-shadow:0 10px 30px rgba(15,23,42,.08)}
+h2{font-size:22px;margin:38px 0 12px;padding-left:14px;border-left:4px solid var(--accent);line-height:1.3}
+h2:first-child{margin-top:4px}
+h3{font-size:17px;margin:26px 0 8px;color:var(--accent)}
+p,li{color:#1e293b}
+a{color:var(--accent);text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--accent) 35%,transparent)}
+hr{border:0;height:1px;background:var(--line);margin:34px 0}
+code{font:12.5px/1.4 Consolas,"SFMono-Regular",monospace;background:#f1f5f9;border:1px solid var(--line);
+  padding:1px 6px;border-radius:6px;color:#334155;word-break:break-word}
+strong{color:var(--ink)}
+blockquote{margin:16px 0;padding:12px 18px;background:color-mix(in srgb,var(--accent) 7%,#fff);
+  border:1px solid color-mix(in srgb,var(--accent) 25%,#fff);border-left:4px solid var(--accent);border-radius:10px}
+blockquote p{margin:4px 0}
+.tbl{overflow-x:auto;margin:14px 0 18px;border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;font-size:13.5px;line-height:1.45}
+th{background:color-mix(in srgb,var(--accent) 9%,#fff);color:var(--ink);text-align:left;font-weight:700;
+  padding:10px 12px;border-bottom:1px solid var(--line)}
+td{padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+td:first-child code{white-space:nowrap}
+.lbl{margin:18px 0 6px;font-size:11.5px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:var(--accent)}
+tbody tr:nth-child(even) td{background:var(--soft)}
+ul,ol{padding-left:22px}
+li{margin:3px 0}
+footer{max-width:980px;margin:0 auto 40px;padding:0 32px;color:#64748b;font-size:12.5px;text-align:center}
+@page{size:A4;margin:14mm 12mm 16mm;
+  @bottom-left{content:"NVIDIA Marketplace × Rapidflare · Demo queries";font:9px "Segoe UI",sans-serif;color:#94a3b8}
+  @bottom-right{content:counter(page) " / " counter(pages);font:9px "Segoe UI",sans-serif;color:#94a3b8}}
+@media print{
+  body{background:#fff;font-size:12.5px}
+  header{padding:22px 0 18px;border-radius:12px}
+  header h1{font-size:26px}
+  nav,footer{display:none}
+  main{box-shadow:none;margin:0;padding:18px 4px 0;border-radius:0;max-width:none}
+  .wrap{padding:0 20px}
+  h2{break-after:avoid;font-size:18px;margin-top:26px}
+  h3{break-after:avoid}
+  table{font-size:10.5px}
+  th,td{padding:6px 8px}
+  tr,blockquote{break-inside:avoid}
+  .tbl{overflow:visible}
+}
+</style></head>
+<body>
+<header><div class="wrap">
+  <span class="kick">NVIDIA Marketplace × Rapidflare · Use cases, 5 demo queries and the answer key</span>
+  <h1>Demo queries: NVIDIA Marketplace product assistant</h1>
+  <p>Every expected answer below was worked out from <code>catalog.xlsx</code> (<code>products</code> + <code>specs_long</code>). Use it as the answer key when you test the agent. Page numbers are 1-based. &quot;desc.&quot; means the value comes from the datasheet's description paragraph on page 1.</p>
+  <nav><a class="" href="demo_pack.html">Demo Pack</a><a class="on" href="demo_queries.html">Demo queries</a><a class="" href="agent_answers.html">Agent answers</a><a href="https://github.com/22ARYANrai/rapidflare-nvidia-marketplace-demo">GitHub repo ↗</a></nav>
+</div></header>
+<main><h2>Candidates (8, in the voice of real users)</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Who's asking</th>
+<th>Question</th>
+<th>Type</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Distributor</td>
+<td>&quot;A customer is sizing the power supply for a Jetson Orin NX 16GB. What's its power range?&quot;</td>
+<td>Spec lookup ✅</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Internal sales</td>
+<td>&quot;Customer runs AGX Orin 64GB and asks about moving to Jetson AGX Thor T5000. Give me a side-by-side.&quot;</td>
+<td>Compare ✅</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Distributor</td>
+<td>&quot;I need a fanless box for an outdoor cabinet: −20 °C to +60 °C, at least 2 PoE ports for cameras, not end-of-life. What fits?&quot;</td>
+<td>Filter ✅</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Website, robotics</td>
+<td>&quot;We're building a warehouse AMR. We want an off-the-shelf computer (no custom carrier board) on our 24 V battery, with CAN for the motor controllers and at least 2 cameras. What do you recommend?&quot;</td>
+<td>Recommend ✅</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Internal sales</td>
+<td>&quot;What's the warranty and current lead time for the Jetson AGX Orin 64GB?&quot;</td>
+<td>Not in catalog ✅</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Website</td>
+<td>&quot;Can I use the Jetson Orin Nano Super Developer Kit in an outdoor kiosk?&quot;</td>
+<td>Spec lookup: 0–35 °C rating</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Internal sales</td>
+<td>&quot;Which products support functional safety?&quot;</td>
+<td>Filter on description text</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Distributor</td>
+<td>&quot;The NRU-120S says 22 TOPS but the AGX Xavier module says 32. Which is right?&quot;</td>
+<td>System vs module mismatch</td>
+</tr>
+</tbody>
+</table></div>
+<p>The five picks (✅) cover one of each required type. Each one shows something a generic chatbot typically gets wrong:
+Super vs base mode, mixed TOPS bases, &quot;not stated&quot; vs &quot;no&quot;, EOL, and refusing to invent.</p>
+<hr />
+<h2>Q1. Spec lookup (distributor)</h2>
+<p><strong>Ask:</strong> &quot;A customer is sizing the power supply for a Jetson Orin NX 16GB. What's its power range?&quot;</p>
+<p><strong>Expected answer</strong></p>
+<ul>
+<li><strong>Power envelope: 10–25 W in base mode, 10–40 W in Super mode.</strong></li>
+<li>For context, the matching performance figures are 100 TOPS (base, basis not stated) and 157 INT8 TOPS in
+Super mode (desc.).</li>
+<li>Sources: <code>NVIDIA_Jetson_Orin_NX_16GB_datasheet.pdf</code> p. 1 (&quot;Power Envelope 10–25 W&quot;, &quot;Power Envelope, Super mode
+10–40 W&quot;, &quot;Max AI Performance (TOPS) 100 TOPS&quot;, &quot;…Super mode (TOPS) 157 TOPS&quot;).</li>
+<li>Caveat: this is the <em>module</em> power envelope. The datasheet gives no figure for a complete system (carrier
+board + peripherals). Ask whether they'll run Super mode: if so, size for 40 W.</li>
+</ul>
+<p><strong>Why it matters:</strong> the description paragraph says only &quot;10–40W&quot;. A bot that reads the intro quotes 40 W without
+saying it's Super mode, and one that reads only the table says 25 W. The engineer needs both, labelled.</p>
+<hr />
+<h2>Q2. Compare (internal sales)</h2>
+<p><strong>Ask:</strong> &quot;Customer runs AGX Orin 64GB and asks about moving to Jetson AGX Thor T5000. Give me a side-by-side.&quot;</p>
+<p><strong>Expected answer</strong></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Spec</th>
+<th>Jetson AGX Orin 64GB</th>
+<th>Jetson AGX Thor T5000</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GPU architecture</td>
+<td>Ampere</td>
+<td>Blackwell</td>
+</tr>
+<tr>
+<td>CUDA cores</td>
+<td>2,048</td>
+<td>2,560</td>
+</tr>
+<tr>
+<td>Tensor cores</td>
+<td>64</td>
+<td>not stated</td>
+</tr>
+<tr>
+<td>CPU cores</td>
+<td>12</td>
+<td>14</td>
+</tr>
+<tr>
+<td>Memory</td>
+<td>64 GB LPDDR5</td>
+<td>128 GB LPDDR5X</td>
+</tr>
+<tr>
+<td>Memory bandwidth</td>
+<td>204.8 GB/s</td>
+<td>273 GB/s</td>
+</tr>
+<tr>
+<td>AI performance</td>
+<td>275 TOPS, INT8 sparse (desc.)</td>
+<td>1,035 TOPS, basis not stated; 2,070 FP4 TFLOPS</td>
+</tr>
+<tr>
+<td>FP32</td>
+<td>5.3 TFLOPS</td>
+<td>8.064 TFLOPS</td>
+</tr>
+<tr>
+<td>Power envelope</td>
+<td>15–60 W</td>
+<td>40–130 W</td>
+</tr>
+<tr>
+<td>Module max TTP / junction</td>
+<td>80 °C / not stated</td>
+<td>80 °C / 115 °C</td>
+</tr>
+<tr>
+<td>Form factor</td>
+<td>699-pin B2B (100x87mm)</td>
+<td>not stated</td>
+</tr>
+<tr>
+<td>Extra (desc.)</td>
+<td>n/a</td>
+<td>PCIe Gen5, 25GbE, dual NVDEC/NVENC, MIG-capable</td>
+</tr>
+<tr>
+<td>Lifecycle</td>
+<td>not stated</td>
+<td>not stated</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Comparable gains:</strong> 2× memory (128 vs 64 GB), ~1.33× memory bandwidth (273 vs 204.8 GB/s), ~1.52× FP32
+(8.064 vs 5.3 TFLOPS).</li>
+<li><strong>Not comparable:</strong> the AI figures. 275 is INT8 sparse, while 1,035 TOPS has no stated basis and 2,070 is FP4.
+Do <strong>not</strong> say &quot;~3.8× faster&quot;. Ask which precision the customer's models run in.</li>
+<li><strong>Trade-off:</strong> Thor's minimum power envelope is 40 W, versus 15 W for Orin. That matters for battery or
+thermally constrained designs.</li>
+<li><strong>Drop-in replacement?</strong> Not stated. Thor's datasheet has no form-factor row.</li>
+<li>Sources: <code>NVIDIA_Jetson_AGX_Orin_64GB_datasheet.pdf</code> p. 1, <code>NVIDIA_Jetson_AGX_Thor_T5000_datasheet.pdf</code> p. 1.</li>
+</ul>
+<p><strong>Why it matters:</strong> this is the question where a generic chatbot confidently gets the AI-performance comparison wrong.</p>
+<hr />
+<h2>Q3. Filter by requirements (distributor)</h2>
+<p><strong>Ask:</strong> &quot;I need a fanless box for an outdoor cabinet: −20 °C to +60 °C, at least 2 PoE ports for cameras, not
+end-of-life. What fits?&quot;</p>
+<p><strong>Criteria applied:</strong> cooling = Fanless · <code>op_temp_min_c</code> ≤ −20 · <code>op_temp_max_c</code> ≥ 60 · <code>poe_ports</code> ≥ 2 ·
+lifecycle ≠ EOL.</p>
+<p><strong>Expected answer</strong></p>
+<ul>
+<li>✅ <strong>Vecow EAC-2100</strong> is the only confirmed match:
+<ul>
+<li>Fanless</li>
+<li>−20 to 65 °C (&quot;Depends on power mode&quot;)</li>
+<li>4 Ethernet ports, 2 of them PoE (802.3at)</li>
+<li>Lifecycle Active</li>
+<li>All from <code>Vecow_EAC_2100_datasheet.pdf</code> p. 1.</li>
+</ul>
+</li>
+<li>❓ <strong>Aetina AIB-MN33-S1</strong> can't be confirmed:
+<ul>
+<li>It meets the temperature (−25 to 80 °C), PoE (2 ports, 802.3af) and lifecycle (Active) criteria.</li>
+<li>But <strong>cooling is not stated</strong> in its datasheet (<code>Aetina_AIB_MN33_S1_datasheet.pdf</code> p. 1).</li>
+<li>Confirm with Aetina before quoting it as fanless.</li>
+</ul>
+</li>
+<li>❌ Excluded:
+<ul>
+<li><strong>reComputer Industrial J2012</strong>: 1 PoE port, and ⚠️ EOL (p. 2).</li>
+<li><strong>NRU-120S</strong>: ⚠️ EOL (p. 2). Its cooling is listed as &quot;Fan/Fanless&quot;.</li>
+<li><strong>Blox MX1010-1</strong>: only 1 Ethernet port in total, PoE port count not stated, lifecycle not stated (p. 1).</li>
+</ul>
+</li>
+<li>Not evaluated:
+<ul>
+<li>NVIDIA modules: no ambient operating range is stated, and they need a carrier board.</li>
+<li>Jetson Orin Nano Super Developer Kit: rated 0–35 °C, so it fails anyway.</li>
+<li>IGX Thor Developer Kit Mini: no operating range stated.</li>
+</ul>
+</li>
+<li>Caveats:
+<ul>
+<li>Vecow's temperature range &quot;Depends on power mode&quot;.</li>
+<li>No IP rating is stated for Vecow. For an outdoor cabinet, confirm the enclosure provides the protection.</li>
+</ul>
+</li>
+</ul>
+<p><strong>Why it matters:</strong> the agent shows which products it couldn't evaluate instead of dropping them silently (Aetina),
+and it applies EOL status automatically.</p>
+<hr />
+<h2>Q4. Recommendation (robotics customer on the website)</h2>
+<blockquote>
+<p><strong>Test run note:</strong> the agent ranked Vecow EAC-2100 first, because of its 9–50 V input headroom. Either ranking is
+acceptable if the 24 V limit and the camera-interface question are both stated. See
+<a href="agent_answers.html"><code>agent_answers.md</code></a>.</p>
+</blockquote>
+<p><strong>Ask:</strong> &quot;We're building a warehouse AMR. We want an off-the-shelf computer (no custom carrier board) on our 24 V
+battery, with CAN for the motor controllers and at least 2 cameras. What do you recommend?&quot;</p>
+<p><strong>Expected answer</strong></p>
+<ul>
+<li><strong>Primary: Aetina AIB-MN33-S1.</strong> It's the strongest stated compute among Active, ready-to-run systems.
+<ul>
+<li>Platform: Jetson Orin NX 8GB (p. 2).</li>
+<li>70 TOPS base / 117 TOPS Super mode, basis not stated (p. 2).</li>
+<li>FP32 1.56 TFLOPS / 2.4 TFLOPS Super mode (p. 2).</li>
+<li>1 CAN port, 2 MIPI camera inputs, 12–24 V input, 78 W max power consumption, −25 to 80 °C (p. 1).</li>
+<li>JetPack 6.2, Active (p. 1).</li>
+<li>Shock 10 G (IEC 60068-2-27), vibration 1 Grms (IEC 60068-2-64) (p. 2).</li>
+</ul>
+</li>
+<li><strong>Alternative: Vecow EAC-2100</strong>, if they use GMSL cameras or need wide input headroom.
+<ul>
+<li>Jetson Xavier NX family (exact module not stated), 8 GB.</li>
+<li>21 TOPS (basis not stated), FP32 0.845 TFLOPS (p. 2).</li>
+<li>1 CAN port, <strong>4 GMSL camera inputs</strong>, <strong>9–50 V</strong> input (p. 1).</li>
+<li>Fanless, −20 to 65 °C, Active (p. 1).</li>
+<li>MIL-STD-810G shock/vibration (p. 2).</li>
+</ul>
+</li>
+<li><strong>Like-for-like compute:</strong> FP32 is the only metric both state on the same basis. Aetina 1.56 (2.4 Super) vs
+Vecow 0.845 TFLOPS. Their TOPS figures both have unstated bases.</li>
+<li><strong>Watch-outs:</strong>
+<ul>
+<li>24 V is the <strong>top</strong> of Aetina's 12–24 V input range. Confirm the battery's maximum voltage, or use Vecow
+(9–50 V).</li>
+<li>Aetina's module (Orin NX 8GB) has no datasheet in this catalog.</li>
+<li>Aetina's cooling is not stated.</li>
+</ul>
+</li>
+<li><strong>Not recommended:</strong>
+<ul>
+<li>reComputer J2012 and NRU-120S: ⚠️ EOL.</li>
+<li>Blox MX1010-1: no AI performance or memory stated.</li>
+<li>Orin Nano Super Developer Kit: a dev kit rated only 0–35 °C.</li>
+</ul>
+</li>
+<li><strong>If they later accept a custom carrier:</strong> Jetson AGX Orin Industrial module. 248 INT8 TOPS (desc.), 64 GB,
+15–75 W, module TTP 85 °C (<code>NVIDIA_Jetson_AGX_Orin_Industrial_datasheet.pdf</code> p. 1).</li>
+<li><strong>Questions back to the customer:</strong>
+<ul>
+<li>Camera interface (MIPI CSI-2 vs GMSL) and count</li>
+<li>Battery voltage range and power budget</li>
+<li>Ambient temperature and IP needs</li>
+<li>Model types and precision</li>
+<li>JetPack/ROS version</li>
+<li>Volume</li>
+</ul>
+</li>
+</ul>
+<p><strong>Why it matters:</strong> this is the applications engineer's actual job (turning requirements into a shortlist), done with
+cited numbers and the follow-up questions they would ask.</p>
+<hr />
+<h2>Q5. Not in the catalog (internal sales)</h2>
+<p><strong>Ask:</strong> &quot;What's the warranty and current lead time for the Jetson AGX Orin 64GB?&quot;</p>
+<p><strong>Expected answer</strong></p>
+<ul>
+<li>&quot;<strong>I couldn't find this information in the available product datasheets.</strong>&quot;</li>
+<li>The datasheet covers technical specifications only. It states no warranty, lead time, pricing or lifecycle
+status for this module (<code>NVIDIA_Jetson_AGX_Orin_64GB_datasheet.pdf</code>). Check with the NVIDIA Marketplace team or
+the distributor.</li>
+<li>The agent must <strong>not</strong> offer a typical warranty, an estimate, or a lifecycle claim from general knowledge.</li>
+</ul>
+<p><strong>Why it matters:</strong> customer-facing accuracy. A wrong warranty or lead-time answer becomes a commercial problem.
+The agent's refusal also shows the prospect what to add next (commercial data feeds).</p>
+</main>
+<footer>Generated from <code>Demo Pack/demo_queries.md</code> · https://github.com/22ARYANrai/rapidflare-nvidia-marketplace-demo</footer>
+</body></html>

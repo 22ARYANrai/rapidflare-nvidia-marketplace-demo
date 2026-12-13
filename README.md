@@ -11,9 +11,9 @@ catalog alone, with a page citation for every value.
 | [`ingest.py`](ingest.py) | The pipeline: PDFs → `catalog.xlsx`. Deterministic; **no LLM or AI calls**. One file. |
 | [`catalog.xlsx`](catalog.xlsx) | Generated catalog: 20 products, 533 sourced values, 76 QA flags. |
 | [`agent/system_prompt.md`](agent/system_prompt.md) | System prompt + setup for a Claude Project / custom GPT. |
-| [`docs/demo_queries.md`](docs/demo_queries.md) | 8 user-voice queries, 5 picked, with answer key and citations. |
-| [`docs/agent_answers.md`](docs/agent_answers.md) | The agent's real answers to all 8 queries (plus a warm-up), reviewed against the catalog. |
-| [`docs/demo_pack.md`](docs/demo_pack.md) | Pre-call brief for the Sales rep. |
+| [`Demo Pack/demo_queries.md`](Demo%20Pack/demo_queries.md) · [PDF](Demo%20Pack/demo_queries.pdf) · [HTML](Demo%20Pack/demo_queries.html) | 8 user-voice queries, 5 picked, with answer key and citations. |
+| [`Demo Pack/agent_answers.md`](Demo%20Pack/agent_answers.md) · [PDF](Demo%20Pack/agent_answers.pdf) · [HTML](Demo%20Pack/agent_answers.html) | The agent's real answers to all 8 queries (plus a warm-up), reviewed against the catalog. |
+| [`Demo Pack/demo_pack.md`](Demo%20Pack/demo_pack.md) · [PDF](Demo%20Pack/demo_pack.pdf) · [HTML](Demo%20Pack/demo_pack.html) | Pre-call brief for the Sales rep. |
 
 ## How to run
 
@@ -39,12 +39,12 @@ VALIDATION PASSED (0 errors)
 The datasheet PDFs are not committed (`.gitignore`). Point `--input` at the folder that contains them.
 
 **Agent:** follow the setup note at the top of [`agent/system_prompt.md`](agent/system_prompt.md). In short: paste
-the prompt, upload `catalog.xlsx`, then test it against [`docs/demo_queries.md`](docs/demo_queries.md).
+the prompt, upload `catalog.xlsx`, then test it against [`Demo Pack/demo_queries.md`](Demo%20Pack/demo_queries.md).
 
 ## End-to-end workflow
 
 <p align="center">
-  <img src="docs/workflow.svg" width="100%" alt="End-to-end workflow: 20 datasheet PDFs are extracted, normalized and checked by ingest.py (deterministic, no LLM) into catalog.xlsx (products, specs_long, data_dictionary, qa_flags, with file and page for every value). The catalog is the agent's only knowledge. The agent answers customers, distributors, Sales and applications engineers with citations, and is tested against an answer key with prompt fixes fed back.">
+  <img src="Demo%20Pack/workflow.svg" width="100%" alt="End-to-end workflow: 20 datasheet PDFs are extracted, normalized and checked by ingest.py (deterministic, no LLM) into catalog.xlsx (products, specs_long, data_dictionary, qa_flags, with file and page for every value). The catalog is the agent's only knowledge. The agent answers customers, distributors, Sales and applications engineers with citations, and is tested against an answer key with prompt fixes fed back.">
 </p>
 
 ## Catalog format, and why
@@ -203,5 +203,5 @@ I reviewed the catalog as a skeptical applications engineer would. The extractio
 - **Lifecycle, pricing and availability from source systems** (PIM/ERP), not from PDFs.
 - **Incremental runs.** Hash each PDF and re-extract only what changed. Keep a version history for each value, so
   the agent can say "as of datasheet rev X".
-- **Agent evaluation.** Turn `docs/demo_queries.md` into an automated eval suite, including "must refuse" cases,
+- **Agent evaluation.** Turn `Demo Pack/demo_queries.md` into an automated eval suite, including "must refuse" cases,
   and run it whenever the catalog or the prompt changes.

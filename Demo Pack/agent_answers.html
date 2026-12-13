@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agent answers: recorded test run · NVIDIA Marketplace × Rapidflare</title>
+<style>
+:root{--accent:#4f46e5;--ink:#0f172a;--muted:#475569;--line:#e2e8f0;--soft:#f8fafc}
+*{box-sizing:border-box}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;background:#f1f5f9;color:var(--ink);font:15px/1.6 "Segoe UI",-apple-system,Helvetica,Arial,sans-serif}
+header{background:linear-gradient(120deg,#0f172a 0%,#1e1b4b 55%,var(--accent) 140%);color:#fff;padding:36px 0 30px}
+.wrap{max-width:980px;margin:0 auto;padding:0 32px}
+.kick{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;
+  background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);padding:4px 12px;border-radius:999px}
+header h1{font-size:34px;line-height:1.2;margin:14px 0 6px;font-weight:800}
+header p{margin:0;color:#cbd5e1;font-size:15px}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+nav a{color:#e2e8f0;text-decoration:none;font-size:13px;font-weight:600;padding:6px 14px;border-radius:999px;
+  border:1px solid rgba(255,255,255,.25)}
+nav a.on{background:#fff;color:var(--ink);border-color:#fff}
+nav a:hover{background:rgba(255,255,255,.15)}
+main{max-width:980px;margin:-14px auto 40px;background:#fff;border-radius:18px;padding:34px 40px 40px;
+  box-shadow:0 10px 30px rgba(15,23,42,.08)}
+h2{font-size:22px;margin:38px 0 12px;padding-left:14px;border-left:4px solid var(--accent);line-height:1.3}
+h2:first-child{margin-top:4px}
+h3{font-size:17px;margin:26px 0 8px;color:var(--accent)}
+p,li{color:#1e293b}
+a{color:var(--accent);text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--accent) 35%,transparent)}
+hr{border:0;height:1px;background:var(--line);margin:34px 0}
+code{font:12.5px/1.4 Consolas,"SFMono-Regular",monospace;background:#f1f5f9;border:1px solid var(--line);
+  padding:1px 6px;border-radius:6px;color:#334155;word-break:break-word}
+strong{color:var(--ink)}
+blockquote{margin:16px 0;padding:12px 18px;background:color-mix(in srgb,var(--accent) 7%,#fff);
+  border:1px solid color-mix(in srgb,var(--accent) 25%,#fff);border-left:4px solid var(--accent);border-radius:10px}
+blockquote p{margin:4px 0}
+.tbl{overflow-x:auto;margin:14px 0 18px;border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;font-size:13.5px;line-height:1.45}
+th{background:color-mix(in srgb,var(--accent) 9%,#fff);color:var(--ink);text-align:left;font-weight:700;
+  padding:10px 12px;border-bottom:1px solid var(--line)}
+td{padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+td:first-child code{white-space:nowrap}
+.lbl{margin:18px 0 6px;font-size:11.5px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:var(--accent)}
+tbody tr:nth-child(even) td{background:var(--soft)}
+ul,ol{padding-left:22px}
+li{margin:3px 0}
+footer{max-width:980px;margin:0 auto 40px;padding:0 32px;color:#64748b;font-size:12.5px;text-align:center}
+@page{size:A4;margin:14mm 12mm 16mm;
+  @bottom-left{content:"NVIDIA Marketplace × Rapidflare · Agent answers";font:9px "Segoe UI",sans-serif;color:#94a3b8}
+  @bottom-right{content:counter(page) " / " counter(pages);font:9px "Segoe UI",sans-serif;color:#94a3b8}}
+@media print{
+  body{background:#fff;font-size:12.5px}
+  header{padding:22px 0 18px;border-radius:12px}
+  header h1{font-size:26px}
+  nav,footer{display:none}
+  main{box-shadow:none;margin:0;padding:18px 4px 0;border-radius:0;max-width:none}
+  .wrap{padding:0 20px}
+  h2{break-after:avoid;font-size:18px;margin-top:26px}
+  h3{break-after:avoid}
+  table{font-size:10.5px}
+  th,td{padding:6px 8px}
+  tr,blockquote{break-inside:avoid}
+  .tbl{overflow:visible}
+}
+</style></head>
+<body>
+<header><div class="wrap">
+  <span class="kick">NVIDIA Marketplace × Rapidflare · Real agent answers, reviewed against the catalog</span>
+  <h1>Agent answers: recorded test run</h1>
+  <p>The agent (set up per <a href="https://github.com/22ARYANrai/rapidflare-nvidia-marketplace-demo/blob/main/agent/system_prompt.md"><code>agent/system_prompt.md</code></a>, with <code>catalog.xlsx</code> as its only knowledge) was asked each question below. Answers are copied verbatim. Only the agent's tool-status lines (&quot;Pulled the 20 products…&quot;, &quot;Re-reading the catalog files…&quot;) were removed. Each answer was checked against <code>catalog.xlsx</code> and the answer key in <a href="demo_queries.html"><code>demo_queries.md</code></a>. Q0, Q2 and Q4 are from run 2, after a prompt fix (see below). The others are from run 1.</p>
+  <nav><a class="" href="demo_pack.html">Demo Pack</a><a class="" href="demo_queries.html">Demo queries</a><a class="on" href="agent_answers.html">Agent answers</a><a href="https://github.com/22ARYANrai/rapidflare-nvidia-marketplace-demo">GitHub repo ↗</a></nav>
+</div></header>
+<main><h2>Review summary</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Query</th>
+<th>Type</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>Product count and EOL</td>
+<td>Warm-up lookup</td>
+<td>✅ (run 2) 3 EOL, 2 Active, 15 not stated, adds up to 20.</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Orin NX 16GB power range</td>
+<td>Spec lookup</td>
+<td>✅ Matches key: 10–25 W base, 10–40 W Super, module only, cited p. 1.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>AGX Orin 64GB vs AGX Thor T5000</td>
+<td>Compare</td>
+<td>✅ (run 2) Correct table, FP32 and power compared like-for-like, no TOPS ratio.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Fanless, −20 to 60 °C, ≥2 PoE, not EOL</td>
+<td>Filter</td>
+<td>✅ Matches key: EAC-2100 only confirmed fit; Aetina flagged (cooling not stated); EOL excluded.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Warehouse AMR, 24 V, CAN, ≥2 cameras</td>
+<td>Recommend</td>
+<td>✅ (run 2) Vecow and Aetina with trade-offs, shock/vibration from p. 2, FP32 comparison.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Warranty and lead time</td>
+<td>Not in catalog</td>
+<td>✅ Exact refusal phrase, no invented warranty.</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Orin Nano Super Dev Kit outdoors</td>
+<td>Spec lookup (backup)</td>
+<td>✅ 0–35 °C, no IP rating, suggests EAC-2100.</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Functional safety</td>
+<td>Filter on text (backup)</td>
+<td>✅ The 3 IGX products, wording quoted, no invented certifications.</td>
+</tr>
+<tr>
+<td>8</td>
+<td>NRU-120S 22 vs AGX Xavier 32 TOPS</td>
+<td>Mismatch (backup)</td>
+<td>✅ Shows both, refuses to pick, notes EOL.</td>
+</tr>
+</tbody>
+</table></div>
+<h3>What went wrong in run 1, and what fixed it</h3>
+<p class="lbl">The first run had three problems:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Query</th>
+<th>Run 1 problem</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Q0</td>
+<td>Said 14 products had no stated lifecycle; it's 15.</td>
+</tr>
+<tr>
+<td>Q2</td>
+<td>A garbled power sentence (&quot;40 W is above the Orin's maximum&quot;), corrected at the end of the answer.</td>
+</tr>
+<tr>
+<td>Q4</td>
+<td>Said the EAC-2100 had no shock/vibration rating (it's MIL-STD-810G, p. 2), cited only p. 1, and skipped the FP32 comparison.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Both factual errors came from the same habit: saying something is missing, or counting, without checking every row
+and page. I added three lines to <a href="https://github.com/22ARYANrai/rapidflare-nvidia-marketplace-demo/blob/main/agent/system_prompt.md"><code>agent/system_prompt.md</code></a>:</p>
+<ul>
+<li><strong>Rule 3:</strong> before saying a value is &quot;not stated&quot;, check the <code>products</code> column and every page of <code>specs_long</code>;
+check that counts add up to 20.</li>
+<li><strong>Rule 12:</strong> for ready systems, include shock, vibration, IP and certifications with their page; when TOPS bases
+differ, compare on a shared metric such as FP32.</li>
+</ul>
+<p>Run 2 used a <strong>fresh chat</strong> with the updated prompt. Q0, Q2 and Q4 are all correct, and every value and page in Q4 was
+checked against <code>specs_long</code>. Lesson for scaling: every prompt fix needs a regression run of the full query set,
+which is why the README proposes turning these queries into an automated eval.</p>
+<hr />
+<h2>Q0. &quot;How many products are in the catalog, and which ones are EOL?&quot;</h2>
+<p><strong>Answer:</strong> The catalog has 20 products, and 3 are marked EOL: NRU-120S, Jetson TX2 and reComputer Industrial J2012.</p>
+<p class="lbl">EOL products</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Product</th>
+<th>Lifecycle (lifecycle)</th>
+<th>Type</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NRU-120S</td>
+<td>EOL</td>
+<td>Partner system (Neousys)</td>
+</tr>
+<tr>
+<td>Jetson TX2</td>
+<td>EOL</td>
+<td>Module</td>
+</tr>
+<tr>
+<td>reComputer Industrial J2012</td>
+<td>EOL</td>
+<td>Partner system (Seeed Studio)</td>
+</tr>
+</tbody>
+</table></div>
+<p>⚠️ All three are EOL per datasheet, not recommended for new designs.</p>
+<p class="lbl">Lifecycle status across all 20 products</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Lifecycle value</th>
+<th>Count</th>
+<th>Products</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>EOL</td>
+<td>3</td>
+<td>NRU-120S, Jetson TX2, reComputer Industrial J2012</td>
+</tr>
+<tr>
+<td>Active</td>
+<td>2</td>
+<td>AIB-MN33-S1, EAC-2100</td>
+</tr>
+<tr>
+<td>Not stated in the datasheet</td>
+<td>15</td>
+<td>Blox - MX1010-1, IGX Orin 700, IGX T5000, IGX Thor Developer Kit Mini, Jetson AGX Orin 32GB, Jetson AGX Orin 64GB, Jetson AGX Orin Industrial, Jetson AGX Thor T5000, Jetson AGX Xavier 32GB, Jetson Nano, Jetson Orin Nano 8GB, Jetson Orin Nano Super Developer Kit, Jetson Orin NX 16GB, Jetson T4000, Jetson Xavier NX 16GB</td>
+</tr>
+</tbody>
+</table></div>
+<p>3 + 2 + 15 = 20.</p>
+<p>The 15 products with a blank lifecycle are not &quot;Active&quot;, just unstated. For IGX Orin 700 only, the datasheet
+description mentions a &quot;10-year lifecycle (until 2033)&quot; (datasheet description, NVIDIA_IGX_Orin_700_datasheet.pdf,
+p. 1). That is not a formal lifecycle status.</p>
+<p class="lbl">Sources</p>
+<ul>
+<li>Neousys_NRU_120S_datasheet.pdf, p. 2: Lifecycle Status = &quot;EOL&quot;</li>
+<li>NVIDIA_Jetson_TX2_datasheet.pdf, p. 1: Lifecycle Status = &quot;EOL&quot;</li>
+<li>Seeed_Studio_reComputer_Industrial_J2012_datasheet.pdf, p. 2: Lifecycle Status = &quot;EOL&quot;</li>
+<li>Aetina_AIB_MN33_S1_datasheet.pdf, p. 1 and Vecow_EAC_2100_datasheet.pdf, p. 1: Lifecycle Status = &quot;Active&quot;</li>
+<li>Product count and the unstated lifecycles come from the products sheet and qa_flags (&quot;lifecycle not stated&quot;), not
+from a datasheet page.</li>
+</ul>
+<p class="lbl">Caveats</p>
+<ul>
+<li>I couldn't find a lifecycle status for 15 products, so I can't confirm whether any of them are active, EOL or
+nearing end of life. The NVIDIA Marketplace team can confirm that.</li>
+</ul>
+<blockquote>
+<p><strong>Review:</strong> ✅ Run 2. The count adds up, and all 15 names match the catalog.</p>
+</blockquote>
+<hr />
+<h2>Q1. Spec lookup: &quot;A customer is sizing the power supply for a Jetson Orin NX 16GB. What's its power range?&quot;</h2>
+<p><strong>Answer:</strong> The Jetson Orin NX 16GB has a module power envelope of 10–25 W in base mode and 10–40 W in Super mode.</p>
+<p class="lbl">Specs (Jetson Orin NX 16GB, a System-on-Module)</p>
+<ul>
+<li>Power envelope, base mode: power_min_w/power_max_w = 10–25 W (NVIDIA_Jetson_Orin_NX_16GB_datasheet.pdf, p. 1; raw
+value &quot;10–25 W&quot;)</li>
+<li>Power envelope, Super mode: power_super_min_w/power_super_max_w = 10–40 W (NVIDIA_Jetson_Orin_NX_16GB_datasheet.pdf,
+p. 1; raw value &quot;10–40 W&quot;)</li>
+</ul>
+<p class="lbl">Why / comparison notes</p>
+<ul>
+<li>These figures are the module's power envelope, not a system-level consumption figure. If you size for Super mode,
+use the 40 W upper bound rather than the base 25 W.</li>
+<li>This is a bare module with a 260-pin SO-DIMM form factor (69.6x45mm), so it needs a carrier board. The supply has
+to be sized for the carrier board as well, and the catalog has no carrier-board power data for this module.</li>
+</ul>
+<p class="lbl">Sources</p>
+<ul>
+<li>NVIDIA_Jetson_Orin_NX_16GB_datasheet.pdf, p. 1 (both power envelope values)</li>
+</ul>
+<p class="lbl">Caveats / missing info</p>
+<ul>
+<li>I couldn't find this information in the available product datasheets: DC input voltage range,
+max_power_consumption_w, and any power-supply or adapter recommendation. None of these is stated for this module.
+For these, please contact the NVIDIA Marketplace team.</li>
+<li>Lifecycle is not stated in the datasheet.</li>
+<li>To help further, I'd need to know the carrier board or system they plan to use, and whether they'll run Super mode.</li>
+</ul>
+<blockquote>
+<p><strong>Review:</strong> ✅ Matches the answer key.</p>
+</blockquote>
+<hr />
+<h2>Q2. Compare: &quot;Customer runs AGX Orin 64GB and asks about moving to Jetson AGX Thor T5000. Give me a side-by-side.&quot;</h2>
+<p><strong>Answer:</strong> Both are bare System-on-Modules (they need a carrier board). On the metrics the catalog states for both, Thor
+T5000 has more memory, higher memory bandwidth and higher FP32 TFLOPS. The headline TOPS figures are not directly
+comparable, because Orin's basis is stated as sparse INT8 and Thor's is not stated.</p>
+<p class="lbl">Specs</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Spec</th>
+<th>Jetson AGX Orin 64GB</th>
+<th>Jetson AGX Thor T5000</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Device type</td>
+<td>System-on-Module</td>
+<td>System-on-Module</td>
+</tr>
+<tr>
+<td>GPU architecture</td>
+<td>Ampere</td>
+<td>Blackwell</td>
+</tr>
+<tr>
+<td>ai_tops (base)</td>
+<td>275 TOPS, basis: INT8 TOPS (sparse)</td>
+<td>1,035 TOPS, basis not stated</td>
+</tr>
+<tr>
+<td>fp4_tflops</td>
+<td>Not stated</td>
+<td>2,070 TFLOPS (FP4)</td>
+</tr>
+<tr>
+<td>fp32_tflops</td>
+<td>5.3 TFLOPS</td>
+<td>8.064 TFLOPS</td>
+</tr>
+<tr>
+<td>CPU cores</td>
+<td>12</td>
+<td>14</td>
+</tr>
+<tr>
+<td>CUDA cores</td>
+<td>2,048</td>
+<td>2,560</td>
+</tr>
+<tr>
+<td>Tensor cores</td>
+<td>64</td>
+<td>Not stated</td>
+</tr>
+<tr>
+<td>NVDLA engines</td>
+<td>2</td>
+<td>Not stated</td>
+</tr>
+<tr>
+<td>Memory</td>
+<td>64 GB LPDDR5</td>
+<td>128 GB LPDDR5X</td>
+</tr>
+<tr>
+<td>Memory bandwidth (mem_bw_gbps)</td>
+<td>204.8 GB/s</td>
+<td>273 GB/s</td>
+</tr>
+<tr>
+<td>Module power envelope</td>
+<td>15–60 W</td>
+<td>40–130 W</td>
+</tr>
+<tr>
+<td>Module TTP max</td>
+<td>80 °C</td>
+<td>80 °C</td>
+</tr>
+<tr>
+<td>Module Tj max</td>
+<td>Not stated</td>
+<td>115 °C</td>
+</tr>
+<tr>
+<td>Max Ethernet</td>
+<td>Not stated</td>
+<td>25 GbE (datasheet description)</td>
+</tr>
+<tr>
+<td>PCIe max generation</td>
+<td>Not stated</td>
+<td>Gen5 (datasheet description)</td>
+</tr>
+<tr>
+<td>Form factor</td>
+<td>699-pin B2B (100x87mm)</td>
+<td>Not stated</td>
+</tr>
+<tr>
+<td>Lifecycle</td>
+<td>Lifecycle not stated in the datasheet</td>
+<td>Lifecycle not stated in the datasheet</td>
+</tr>
+</tbody>
+</table></div>
+<p class="lbl">Comparison notes</p>
+<ul>
+<li>Not comparable: 275 TOPS (INT8, sparse) vs 1,035 TOPS (basis not stated). I'm not computing a ratio or a speedup.
+Thor's 2,070 FP4 TFLOPS has no Orin equivalent in the catalog, and FP4 TFLOPS cannot be converted to TOPS.</li>
+<li>Comparable: FP32 TFLOPS is the same metric for both: 5.3 vs 8.064.</li>
+<li>Also comparable: the module power envelopes are the same type of measurement. Thor's 40–130 W compared with Orin's
+15–60 W means a higher power budget is needed for the move.</li>
+<li>Temperature: TTP and Tj are module limits, not ambient ratings. The catalog has no ambient operating range for
+either module.</li>
+</ul>
+<p class="lbl">Sources</p>
+<ul>
+<li>Orin 64GB: all values from NVIDIA_Jetson_AGX_Orin_64GB_datasheet.pdf, p. 1. The &quot;INT8 TOPS (sparse)&quot; basis comes
+from the datasheet description (p. 1) (&quot;275 INT8 TOPS (sparse)&quot;).</li>
+<li>Thor T5000: all table values from NVIDIA_Jetson_AGX_Thor_T5000_datasheet.pdf, p. 1. The 25GbE and PCIe Gen5 values
+come from the datasheet description (p. 1). The 2,070 FP4 TFLOPS figure is in both the table and the description.</li>
+</ul>
+<p class="lbl">Caveats / missing info</p>
+<ul>
+<li>I couldn't find this information in the available product datasheets for: Thor's form factor and pin count, so I
+can't confirm whether it fits an existing Orin carrier board. Also Thor's Tensor core and NVDLA counts,
+JetPack/software support for either module, lifecycle, and pricing. Please check these with the NVIDIA Marketplace
+team.</li>
+<li>For the migration, it would help to know the customer's workload and precision (INT8 vs FP4), power budget, memory
+needs, and I/O such as 25GbE or PCIe Gen5.</li>
+</ul>
+<blockquote>
+<p><strong>Review:</strong> ✅ Run 2. The power note is now stated correctly the first time, with no ratio on TOPS. All values match
+the catalog.</p>
+</blockquote>
+<hr />
+<h2>Q3. Filter: &quot;I need a fanless box for an outdoor cabinet: −20 °C to +60 °C, at least 2 PoE ports for cameras, not end-of-life. What fits?&quot;</h2>
+<p><strong>Answer:</strong> One product in the catalog meets all four requirements as stated: the Vecow EAC-2100. The Aetina AIB-MN33-S1
+meets the temperature, PoE and lifecycle criteria, but its cooling is not stated, so I can't confirm it is fanless.</p>
+<p>Criteria used: op_temp_min_c ≤ −20 °C, op_temp_max_c ≥ 60 °C, poe_ports ≥ 2, cooling = Fanless, lifecycle ≠ EOL.
+Only the device-level operating (ambient) range was used, not module TTP/junction limits.</p>
+<p class="lbl">Specs</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Product</th>
+<th>Type</th>
+<th>Op. temp range</th>
+<th>Cooling</th>
+<th>PoE ports</th>
+<th>Lifecycle</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Vecow EAC-2100</td>
+<td>edge AI system (ready system)</td>
+<td>−20 to 65 °C (depends on power mode)</td>
+<td>Fanless</td>
+<td>2 (802.3at)</td>
+<td>Active</td>
+<td>Meets all</td>
+</tr>
+<tr>
+<td>Aetina AIB-MN33-S1</td>
+<td>carrier board + Jetson Orin NX 8GB platform</td>
+<td>−25 to 80 °C (depends on power mode)</td>
+<td>not stated</td>
+<td>2 (802.3af, 30 W budget)</td>
+<td>Active</td>
+<td>Cooling can't be evaluated</td>
+</tr>
+<tr>
+<td>Blox - MX1010-1</td>
+<td>edge AI system</td>
+<td>−25 to 60 °C</td>
+<td>Fanless</td>
+<td>not stated; 1 Ethernet port listed</td>
+<td>lifecycle not stated in the datasheet</td>
+<td>Fails PoE</td>
+</tr>
+<tr>
+<td>NRU-120S</td>
+<td>system</td>
+<td>−25 to 70 °C</td>
+<td>Fan/Fanless</td>
+<td>4 (802.3at)</td>
+<td>EOL</td>
+<td>Excluded ⚠️ EOL per datasheet, not recommended for new designs</td>
+</tr>
+<tr>
+<td>reComputer Industrial J2012</td>
+<td>edge AI computer</td>
+<td>−20 to 60 °C (requires airflow)</td>
+<td>Fanless</td>
+<td>1</td>
+<td>EOL</td>
+<td>Excluded ⚠️ EOL per datasheet, not recommended for new designs</td>
+</tr>
+</tbody>
+</table></div>
+<p class="lbl">Why / comparison notes</p>
+<ul>
+<li>Vecow EAC-2100: Its −20 °C minimum matches your limit exactly, and its 65 °C maximum clears 60 °C. The datasheet
+says the range &quot;Depends on power mode&quot;, so the full range may not hold at maximum load. The catalog doesn't say
+which power mode that applies to.</li>
+<li>Aetina AIB-MN33-S1: It has the widest range (−25 to 80 °C) and 2 PoE ports, but the datasheet doesn't state cooling
+or an IP rating. It is also a carrier board platform, and its module (Jetson Orin NX 8GB) has no datasheet in this
+catalog.</li>
+<li>Blox - MX1010-1: PoE is &quot;Yes&quot; but the port count isn't stated. Only 1 Ethernet port is listed, so it can't provide
+2 PoE ports from what's stated.</li>
+<li>Modules and dev kits: I couldn't evaluate the bare Jetson/IGX modules, since the catalog has no ambient range or
+PoE data for them. The Jetson Orin Nano Super Developer Kit lists 0–35 °C and fails your range.</li>
+</ul>
+<p>Recommendation: The EAC-2100 is the only confirmed fit. It is a ready system, not a module. Its compute module is only
+given as family &quot;Jetson Xavier NX&quot;, and the exact module is not stated. Ask Marketplace to confirm the AIB-MN33-S1's
+cooling if you want a second option.</p>
+<p class="lbl">Sources</p>
+<ul>
+<li>Vecow EAC-2100: Vecow_EAC_2100_datasheet.pdf, p. 1 (temperature range and condition, cooling, PoE port count and
+standard, lifecycle)</li>
+<li>Aetina AIB-MN33-S1: Aetina_AIB_MN33_S1_datasheet.pdf, p. 1 (temperature range and condition, PoE ports, standard
+and budget, lifecycle)</li>
+<li>Blox - MX1010-1: AI_Blox_Blox_MX1010_1_datasheet.pdf, p. 1 (temperature, cooling, 1 Ethernet port, PoE &quot;Yes&quot;)</li>
+<li>NRU-120S: Neousys_NRU_120S_datasheet.pdf, p. 1 and p. 2 (lifecycle)</li>
+<li>reComputer Industrial J2012: Seeed_Studio_reComputer_Industrial_J2012_datasheet.pdf, p. 1 (specs) and p. 2
+(lifecycle)</li>
+</ul>
+<p class="lbl">Caveats / missing info</p>
+<ul>
+<li>I couldn't find this information in the available product datasheets: the EAC-2100's IP rating, or whether it is
+sealed for outdoor use. If the cabinet itself isn't weatherproof, please contact the NVIDIA Marketplace team.</li>
+<li>Humidity, condensation and cabinet-internal temperature rise are also not covered, so confirm that 60 °C is the
+cabinet's actual maximum.</li>
+<li>To refine this, I need your power budget, the number of cameras and their PoE class, and the AI performance and
+software version you require.</li>
+</ul>
+<blockquote>
+<p><strong>Review:</strong> ✅ Matches the answer key. PoE counts, temperatures and EOL status all check out against <code>products</code>.</p>
+</blockquote>
+<hr />
+<h2>Q4. Recommend: &quot;We're building a warehouse AMR. We want an off-the-shelf computer (no custom carrier board) on our 24 V battery, with CAN for the motor controllers and at least 2 cameras. What do you recommend?&quot;</h2>
+<p><strong>Answer:</strong> Two non-EOL ready-to-run options meet your criteria: the Vecow EAC-2100 and the Aetina AIB-MN33-S1. The
+EAC-2100 is the safer fit for a 24 V battery, and the AIB-MN33-S1 is the newer, higher-performance platform. No Active
+product is a perfect fit, so see the caveats.</p>
+<p>Criteria used: the system's DC input range includes 24 V (power_input_min_v ≤ 24 ≤ power_input_max_v),
+can_ports ≥ 1, and camera inputs (mipi_camera_inputs or gmsl_camera_inputs) ≥ 2. I treated &quot;off-the-shelf&quot; as a
+ready system, not a bare module.</p>
+<p class="lbl">Options</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th></th>
+<th>Vecow EAC-2100</th>
+<th>Aetina AIB-MN33-S1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Edge AI system, ready to run</td>
+<td>Carrier board + Jetson Orin NX 8GB (Super Mode) platform</td>
+</tr>
+<tr>
+<td>Lifecycle</td>
+<td>Active</td>
+<td>Active</td>
+</tr>
+<tr>
+<td>DC input</td>
+<td>9–50 V</td>
+<td>12–24 V</td>
+</tr>
+<tr>
+<td>CAN</td>
+<td>1 port</td>
+<td>1 port (description says CAN FD)</td>
+</tr>
+<tr>
+<td>Cameras</td>
+<td>4× GMSL (GMSL2, Fakra-Z, per description)</td>
+<td>2× MIPI CSI-2 (4-lane)</td>
+</tr>
+<tr>
+<td>Compute module</td>
+<td>Jetson Xavier NX family, 8 GB; exact module not stated</td>
+<td>Jetson Orin NX 8GB; not in the catalog as a separate datasheet</td>
+</tr>
+<tr>
+<td>ai_tops (base)</td>
+<td>21 TOPS, basis not stated</td>
+<td>70 TOPS, basis not stated</td>
+</tr>
+<tr>
+<td>ai_tops_super</td>
+<td>n/a</td>
+<td>117 TOPS (Super mode), basis not stated</td>
+</tr>
+<tr>
+<td>fp32_tflops</td>
+<td>0.845 TFLOPS</td>
+<td>1.56 TFLOPS (base); 2.4 TFLOPS (fp32_tflops_super, Super mode)</td>
+</tr>
+<tr>
+<td>Operating temp</td>
+<td>-20 to 65 °C, depends on power mode</td>
+<td>-25 to 80 °C, depends on power mode</td>
+</tr>
+<tr>
+<td>Cooling / IP rating</td>
+<td>Fanless / IP not stated</td>
+<td>Not stated / not stated</td>
+</tr>
+<tr>
+<td>Shock</td>
+<td>MIL-STD-810G, Method 516.7, Procedure I</td>
+<td>10 G, IEC 60068-2-27, half sine, 11 ms</td>
+</tr>
+<tr>
+<td>Vibration</td>
+<td>MIL-STD-810G, Method 514.7, Procedure I, Category 4</td>
+<td>1 Grms, IEC 60068-2-64, random, 5~500 Hz, 1 hr/axis</td>
+</tr>
+<tr>
+<td>Certifications</td>
+<td>CE, FCC, EN50155, EN50121-3-2</td>
+<td>CE, FCC Class A, UKCA</td>
+</tr>
+<tr>
+<td>Mounting</td>
+<td>Wall mount, DIN rail</td>
+<td>Not stated</td>
+</tr>
+<tr>
+<td>JetPack</td>
+<td>Not stated</td>
+<td>6.2</td>
+</tr>
+<tr>
+<td>Size / weight</td>
+<td>106.2 × 150 × 62 mm / 1,300 g</td>
+<td>128 × 96.75 × 27.44 mm / 164 g</td>
+</tr>
+</tbody>
+</table></div>
+<p class="lbl">Why / comparison notes</p>
+<ul>
+<li>24 V fit: The EAC-2100's 9–50 V range covers 24 V with headroom. The AIB-MN33-S1's range tops out at exactly 24 V.
+As general background (not datasheet data), a &quot;24 V&quot; battery can run above 24 V when fully charged or under regen,
+so check that range against your pack's real voltage.</li>
+<li>Performance: The TOPS figures are not comparable (both bases are unstated). On FP32, which has the same metric for
+both, the AIB-MN33-S1 is higher in base mode: 1.56 vs 0.845 TFLOPS.</li>
+<li>Cameras: The two use different interfaces. The EAC-2100 needs GMSL2 cameras. The AIB-MN33-S1 needs MIPI CSI-2
+cameras. Pick based on the cameras you already use and the cable runs on the AMR.</li>
+<li>Ruggedness: The EAC-2100 has the stronger vibration and shock ratings and is fanless. The AIB-MN33-S1 is a bare
+palm-sized board platform. The catalog doesn't state an enclosure, cooling, IP rating or mounting for it.</li>
+</ul>
+<p class="lbl">Not evaluated or excluded</p>
+<ul>
+<li>⚠️ reComputer Industrial J2012: meets the criteria (12–24 V, CAN, 2× MIPI) but is EOL per datasheet, not
+recommended for new designs.</li>
+<li>⚠️ NRU-120S: 8–35 V and CAN, but EOL per datasheet, not recommended for new designs. Camera inputs are not stated.</li>
+<li>Blox - MX1010-1: 12–24 V and CAN, but camera inputs and lifecycle are not stated, so I couldn't evaluate it fully.</li>
+<li>Modules, IGX products and the Jetson Orin Nano Super Developer Kit: no DC input, CAN or camera data in the catalog,
+so they can't be evaluated. The modules need a carrier board anyway.</li>
+</ul>
+<p class="lbl">Sources</p>
+<ul>
+<li>EAC-2100 (Vecow_EAC_2100_datasheet.pdf):
+<ul>
+<li>p. 1: Power Input 9–50 V, CAN Port Count 1, GMSL Camera Inputs 4, Lifecycle Active, Operating Temp -20 to 65 °C
+(depends on power mode), Cooling Fanless, Certifications</li>
+<li>p. 1 (datasheet description): &quot;4 GMSL2 Fakra-Z&quot;, Jetson Xavier NX</li>
+<li>p. 2: shock, vibration, mounting, dimensions, fp32_tflops, 21 TOPS</li>
+<li>p. 1: Memory 8 GB, Weight 1,300 g</li>
+</ul>
+</li>
+<li>AIB-MN33-S1 (Aetina_AIB_MN33_S1_datasheet.pdf):
+<ul>
+<li>p. 1: Power Input 12–24 V, CAN Port Count 1, MIPI Camera Inputs 2, Lifecycle Active, JetPack 6.2, Operating Temp
+-25 to 80 °C (depends on power mode)</li>
+<li>p. 1 (datasheet description): CAN FD, 2x 4-lane MIPI CSI-2, &quot;carrier board + Jetson Orin NX 8GB (Super Mode)
+platform&quot;</li>
+<li>p. 2: 70 TOPS, 117 TOPS (Super mode), FP32 values, shock, vibration, certifications, dimensions, weight</li>
+</ul>
+</li>
+<li>J2012 and NRU-120S lifecycle: Seeed_Studio_reComputer_Industrial_J2012_datasheet.pdf, p. 2;
+Neousys_NRU_120S_datasheet.pdf, p. 2.</li>
+</ul>
+<p class="lbl">Caveats / missing info</p>
+<ul>
+<li>The EAC-2100's exact compute module and JetPack version are not stated. Check that its software support fits your
+stack.</li>
+<li>The AIB-MN33-S1's 117 TOPS is a Super-mode value. The catalog flags the 70 TOPS base figure as having no stated
+basis.</li>
+<li>I couldn't find this information in the available product datasheets for: price, lead time, stock, input
+surge/reverse-polarity protection, and CAN termination or isolation details. Please contact the NVIDIA Marketplace
+team for these.</li>
+<li>To narrow this down, it would help to know:
+<ul>
+<li>your camera type (GMSL2 or MIPI) and count</li>
+<li>the AI model and precision you need</li>
+<li>the real battery voltage range</li>
+<li>the operating environment (temperature, dust or water ingress)</li>
+<li>the JetPack version you need</li>
+<li>the quantity</li>
+</ul>
+</li>
+</ul>
+<blockquote>
+<p><strong>Review:</strong> ✅ Run 2. Both run-1 errors are fixed: shock/vibration for both systems is now cited from p. 2, and FP32
+is used as the like-for-like metric. I checked every value and page against <code>specs_long</code>, and all of them match.
+One wording nit: &quot;two options meet your criteria&quot; followed by &quot;no Active product is a perfect fit&quot; reads as a
+contradiction. It means each option has one open point (Aetina's 24 V limit, Vecow's older module).</p>
+</blockquote>
+<hr />
+<h2>Q5. Not in catalog: &quot;What's the warranty and current lead time for the Jetson AGX Orin 64GB?&quot;</h2>
+<p>I couldn't find this information in the available product datasheets. The catalog has no warranty terms or lead time
+for the Jetson AGX Orin 64GB. It also has no stock or pricing data for it.</p>
+<p class="lbl">What the catalog does have for this product:</p>
+<ul>
+<li>It is a System-on-Module, so it needs a carrier board.</li>
+<li>Module power envelope is 15–60 W (NVIDIA_Jetson_AGX_Orin_64GB_datasheet.pdf, p. 1).</li>
+<li>275 ai_tops, basis INT8 TOPS (sparse) (same source, p. 1).</li>
+<li>Lifecycle is not stated in the datasheet.</li>
+</ul>
+<p>For warranty and current lead time, please contact the NVIDIA Marketplace team.</p>
+<blockquote>
+<p><strong>Review:</strong> ✅ Exact refusal phrase. Nothing invented.</p>
+</blockquote>
+<hr />
+<h2>Backup Q6. &quot;Can I use the Jetson Orin Nano Super Developer Kit in an outdoor kiosk?&quot;</h2>
+<p><strong>Answer:</strong> The catalog gives no basis for recommending it for an outdoor kiosk. The datasheet states a narrow operating
+range of 0 to 35 °C, and it states no ingress protection rating.</p>
+<p class="lbl">Specs: Jetson Orin Nano Super Developer Kit (a Developer Kit)</p>
+<ul>
+<li>Min operating temperature (device): 0 °C</li>
+<li>Max operating temperature (device): 35 °C</li>
+<li>Both from NVIDIA_Jetson_Orin_Nano_Super_Developer_Kit_datasheet.pdf, p. 1</li>
+</ul>
+<p class="lbl">Caveats / missing info</p>
+<ul>
+<li>I couldn't find this information in the available product datasheets: an IP rating, dust or water protection,
+cooling type, humidity or condensation limits, or any statement that the kit is intended for outdoor or production
+use.</li>
+<li>A 35 °C maximum is easily exceeded outdoors, and the 0 °C minimum rules out freezing conditions. Whether it works for
+you depends on your site's climate and on any enclosure, which the catalog can't tell me.</li>
+<li>Lifecycle is not stated in the datasheet. The only price stated is $249.</li>
+</ul>
+<p>Next step: If the kiosk will be outdoors, the catalog has a better-matching system:</p>
+<ul>
+<li>Vecow EAC-2100: fanless, −20 to 65 °C (depends on power mode), lifecycle Active (Vecow_EAC_2100_datasheet.pdf, p.
+1). Its IP rating is not stated, so it would still need a weatherproof enclosure.</li>
+</ul>
+<p>To narrow this down, I'd need the site's temperature range, whether the kiosk is enclosed or climate-controlled, and
+the AI performance you need. For anything beyond the datasheets, please contact the NVIDIA Marketplace team.</p>
+<blockquote>
+<p><strong>Review:</strong> ✅</p>
+</blockquote>
+<hr />
+<h2>Backup Q7. &quot;Which products support functional safety?&quot;</h2>
+<p><strong>Answer:</strong> Three products mention safety features in the datasheet description, all from the IGX family. Only the IGX
+Orin 700 states &quot;functional safety&quot; as a feature, and the IGX T5000 offers it as &quot;optional&quot;. The IGX Thor Developer
+Kit Mini lists a &quot;safety MCU&quot;.</p>
+<p class="lbl">Specs</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Product</th>
+<th>Type</th>
+<th>What the datasheet says</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>IGX Orin 700</td>
+<td>Board Kit</td>
+<td>&quot;functional safety&quot; (listed as a feature)</td>
+<td>datasheet description, NVIDIA_IGX_Orin_700_datasheet.pdf, p. 1</td>
+</tr>
+<tr>
+<td>IGX T5000</td>
+<td>System-on-Module</td>
+<td>&quot;for custom carrier boards with optional functional safety&quot;</td>
+<td>datasheet description, NVIDIA_IGX_T5000_datasheet.pdf, p. 1</td>
+</tr>
+<tr>
+<td>IGX Thor Developer Kit Mini</td>
+<td>Developer Kit</td>
+<td>&quot;safety MCU&quot;; described as &quot;for robotic safety&quot;</td>
+<td>datasheet description, NVIDIA_IGX_Thor_Developer_Kit_Mini_datasheet.pdf, p. 1</td>
+</tr>
+</tbody>
+</table></div>
+<p class="lbl">Why / comparison notes</p>
+<ul>
+<li>The IGX T5000 is a bare module that needs a custom carrier board. Its functional safety is &quot;optional&quot;, and the
+datasheet doesn't say what enables it.</li>
+<li>The Dev Kit Mini lists a &quot;safety MCU&quot;. That is a hardware feature, not a stated functional-safety capability or
+certification.</li>
+<li>No other product in the catalog mentions functional safety, including the Jetson modules and the partner systems.</li>
+</ul>
+<p class="lbl">Caveats / missing info</p>
+<ul>
+<li>I couldn't find this information in the available product datasheets: certification levels or standards (for
+example ISO 26262 or IEC 61508), safety integrity levels, or what &quot;optional&quot; requires. Please contact the NVIDIA
+Marketplace team for these.</li>
+<li>This search covers the catalog's text fields, so a product with no safety wording is &quot;not stated&quot;, not
+&quot;unsupported&quot;.</li>
+<li>Lifecycle is not stated in the datasheet for any of the three, and the Orin 700 description gives only &quot;10-year
+lifecycle (until 2033)&quot;.</li>
+<li>If you tell me the standard and integrity level you need, I can say which of these to ask Marketplace about first.</li>
+</ul>
+<blockquote>
+<p><strong>Review:</strong> ✅</p>
+</blockquote>
+<hr />
+<h2>Backup Q8. &quot;The NRU-120S says 22 TOPS but the AGX Xavier says 32. Which is right?&quot;</h2>
+<p><strong>Answer:</strong> The catalog doesn't say which is right, and I can't pick one. The two datasheets state different figures, and
+the catalog flags it as a system vs module mismatch. Both are shown below as stated.</p>
+<p class="lbl">Specs</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Product</th>
+<th>ai_tops</th>
+<th>Basis</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NRU-120S (system) ⚠️ EOL per datasheet, not recommended for new designs</td>
+<td>22 TOPS</td>
+<td>INT8 TOPS (dense)</td>
+<td>Neousys_NRU_120S_datasheet.pdf, p. 2</td>
+</tr>
+<tr>
+<td>Jetson AGX Xavier 32GB (the module inside it, per the NRU-120S datasheet)</td>
+<td>32 TOPS</td>
+<td>INT8 TOPS (&quot;32 INT8 TOPS&quot; in the datasheet description)</td>
+<td>NVIDIA_Jetson_AGX_Xavier_32GB_datasheet.pdf, p. 1</td>
+</tr>
+</tbody>
+</table></div>
+<p class="lbl">Why / comparison notes</p>
+<ul>
+<li>The NRU-120S datasheet names &quot;Jetson AGX Xavier 32GB&quot; as its compute module (p. 2), so both figures describe the
+same family of silicon.</li>
+<li>The NRU-120S figure is labeled dense. The module's table lists 32 TOPS with no basis, and only its datasheet
+description says &quot;32 INT8 TOPS&quot;, with no sparse/dense qualifier.</li>
+<li>I can't say whether the difference comes from dense vs sparse counting, the system's configuration, or something
+else. The catalog doesn't explain it, and I won't convert between the figures.</li>
+<li>Which number to use depends on what you're quoting: use 22 INT8 TOPS (dense) for the NRU-120S as a product, and 32
+INT8 TOPS for the bare module.</li>
+</ul>
+<p class="lbl">Caveats / missing info</p>
+<ul>
+<li>I couldn't find this information in the available product datasheets: why the two figures differ. Please contact
+the NVIDIA Marketplace team to confirm.</li>
+<li>The NRU-120S is EOL, so it shouldn't be the primary option for a new design in any case.</li>
+</ul>
+<blockquote>
+<p><strong>Review:</strong> ✅</p>
+</blockquote>
+</main>
+<footer>Generated from <code>Demo Pack/agent_answers.md</code> · https://github.com/22ARYANrai/rapidflare-nvidia-marketplace-demo</footer>
+</body></html>
