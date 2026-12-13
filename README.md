@@ -43,22 +43,9 @@ the prompt, upload `catalog.xlsx`, then test it against [`docs/demo_queries.md`]
 
 ## End-to-end workflow
 
-```mermaid
-flowchart LR
-    A[20 datasheet PDFs] --> B[pdfplumber<br/>title · description · 3-col table · page no.]
-    B --> C[Attribute map<br/>~80 names → typed columns]
-    B --> D[Description regex<br/>price · P/N · lifecycle · TOPS basis ·<br/>FP16 · GbE · PCIe · feature clauses]
-    A --> M[PDF metadata Title<br/>→ manufacturer]
-    C --> E[Unit/range parser<br/>'15–60 W' → 15, 60, W]
-    E --> F[specs_long<br/>one row per value + file + page]
-    D --> F
-    M --> F
-    F --> G[products<br/>one row per product, wide, typed]
-    G --> H[Checks<br/>unit mismatch · desc vs table ·<br/>system vs module · missing keys · EOL]
-    H --> I[(catalog.xlsx<br/>products · specs_long ·<br/>data_dictionary · qa_flags)]
-    I --> J[Agent<br/>Claude Project / custom GPT<br/>+ system prompt]
-    J --> K[Customers on website<br/>Internal Sales]
-```
+<p align="center">
+  <img src="docs/workflow.svg" width="100%" alt="End-to-end workflow: 20 datasheet PDFs are extracted, normalized and checked by ingest.py (deterministic, no LLM) into catalog.xlsx (products, specs_long, data_dictionary, qa_flags, with file and page for every value). The catalog is the agent's only knowledge. The agent answers customers, distributors, Sales and applications engineers with citations, and is tested against an answer key with prompt fixes fed back.">
+</p>
 
 ## Catalog format, and why
 
